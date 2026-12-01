@@ -79,7 +79,7 @@ export function Invite({ code, info }: { code: string | null; info: InviteInfo |
                 <InviteCode code={code} />
               </div>
               <div className="card qr-card invite-qr">
-                <Qr value={`${site.url}/p/${code}`} label={c.qrAlt} />
+                <Qr value={`${site.shortUrl}/p/${code}`} label={c.qrAlt} />
                 <div>
                   <h2>{c.qrTitle}</h2>
                   <p>{c.qrText}</p>

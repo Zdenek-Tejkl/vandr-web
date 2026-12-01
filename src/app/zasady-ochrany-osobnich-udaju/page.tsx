@@ -3,13 +3,14 @@ import Link from "next/link";
 import { Logo } from "@/components/Brand";
 import { ConsentSettings } from "@/components/ClarityConsent";
 import { site } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Zásady ochrany osobních údajů · Vandr",
   description:
     "Jak Vandr zachází s e-mailem na waiting listu pro iPhone a s údaji v aplikaci.",
-  alternates: { canonical: "/zasady-ochrany-osobnich-udaju" },
-};
+  path: "/zasady-ochrany-osobnich-udaju",
+});
 
 // Návrh textu. Před spuštěním nechat zkontrolovat právníkem (viz README).
 export default function PrivacyPage() {

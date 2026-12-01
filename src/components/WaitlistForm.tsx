@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { copy } from "@/lib/copy";
 import type { JoinError, JoinResult } from "@/lib/types";
 import { isValidEmail } from "@/lib/validate";
@@ -27,6 +27,15 @@ export function WaitlistForm({ id, arrow = false, primary = false }: { id: strin
   const [ownError, setError] = useState<string | null>(null);
   const [urlSeen, setUrlSeen] = useState(false);
   const error = ownError ?? (primary && urlError && !urlSeen ? errorText(urlError) : null);
+  const input = useRef<HTMLInputElement>(null);
+
+  // Chyba v e-mailu: fokus zpátky do pole, ať jde rovnou opravit (na telefonu se vrátí
+  // klávesnice) a čtečka obrazovky ví, čeho se hláška týká. Chyba serveru a limit pokusů
+  // nejsou chyba v poli, tam fokus zůstává na tlačítku.
+  function fail(text: string, inField: boolean) {
+    setError(text);
+    if (inField) input.current?.focus();
+  }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,7 +43,7 @@ export function WaitlistForm({ id, arrow = false, primary = false }: { id: strin
     setUrlSeen(true);
     const form = new FormData(e.currentTarget);
     if (!isValidEmail(email)) {
-      setError(copy.errors.invalid);
+      fail(copy.errors.invalid, true);
       return;
     }
     setBusy(true);
@@ -47,7 +56,7 @@ export function WaitlistForm({ id, arrow = false, primary = false }: { id: strin
       });
       const data = (await res.json()) as JoinResult | JoinError;
       if ("error" in data) {
-        setError(errorText(data.error, data.suggestion));
+        fail(errorText(data.error, data.suggestion), data.error !== "server" && data.error !== "rate_limited");
         return;
       }
       done(data);
@@ -62,12 +71,13 @@ export function WaitlistForm({ id, arrow = false, primary = false }: { id: strin
 
   return (
     <form className="join" method="post" action="/api/join" onSubmit={submit} noValidate>
-            {refCode && <input type="hidden" name="ref" value={refCode} />}
+      {refCode && <input type="hidden" name="ref" value={refCode} />}
       <label htmlFor={id} className="sr-only">
         {copy.emailLabel}
       </label>
       <div className="join-box">
         <input
+          ref={input}
           id={id}
           name="email"
           type="email"

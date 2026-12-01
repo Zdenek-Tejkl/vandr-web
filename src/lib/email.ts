@@ -38,7 +38,7 @@ export function welcomeEmail(params: MailParams) {
 <tr><td style="padding:12px 28px 0;font-size:14px;line-height:1.5;opacity:.9">Máš i Android? Ten už Vandr má na <a href="${esc(site.url)}" style="color:#E3A33B">Google Play</a>.</td></tr>
 <tr><td style="padding:24px 28px 28px;font-size:14px;line-height:1.5;opacity:.9">Kocour Vandr</td></tr>
 </table>
-<p style="font-size:12px;color:#4F5A52;max-width:480px;line-height:1.5">Tento e-mail ti přišel kvůli zápisu na waiting list pro iPhone na ${esc(site.url.replace(/^https?:\/\//, ""))}. <a href="${esc(unsubscribe)}" style="color:#1F4D3A">Odhlásit se</a></p>
+<p style="font-size:12px;color:#4F5A52;max-width:480px;line-height:1.5">Tento e-mail ti přišel kvůli zápisu na waiting list pro iPhone na ${esc(site.shortUrl.replace(/^https?:\/\//, ""))}. <a href="${esc(unsubscribe)}" style="color:#1F4D3A">Odhlásit se</a></p>
 </td></tr></table></body></html>`;
 
   return { subject, text, html, unsubscribe, oneClick };

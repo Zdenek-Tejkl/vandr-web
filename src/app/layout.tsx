@@ -33,12 +33,13 @@ export const metadata: Metadata = {
     "vandr android",
   ],
   applicationName: site.name,
-  alternates: { canonical: "/" },
+  // Výchozí náhled odkazu pro stránky bez vlastního (chybová stránka, odhlášení).
+  // Kanonická adresa a og:url tu schválně nejsou: zdědila by je každá stránka a hlásila se
+  // jako kopie úvodu. Nastavuje si je každá stránka sama (pageMetadata v lib/seo.ts).
   openGraph: {
     type: "website",
     locale: "cs_CZ",
     siteName: site.name,
-    url: "/",
     title: copy.title,
     description: copy.description,
   },

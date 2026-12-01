@@ -1,7 +1,8 @@
 import { copy } from "@/lib/copy";
 import { ogImage, ogSize } from "@/lib/og";
+import { ogImageAlt } from "@/lib/seo";
 
-export const alt = "Vandr: skupina cesty, report a globus navštívených zemí";
+export const alt = ogImageAlt;
 export const size = ogSize;
 export const contentType = "image/png";
 

@@ -87,12 +87,15 @@ export const copy = {
     ],
   },
 
+  // alt u obrazovek aplikace: popis obrázku pro čtečky a vyhledávače (co obrazovka ukazuje),
+  // ne opakování nadpisu a textu vedle. Na stránce není vidět.
   pillars: {
     eyebrow: "Co Vandr umí",
     title: "Tři věci, kvůli kterým ho budeš mít v telefonu.",
     items: [
       {
         screen: "souhrn",
+        alt: "Obrazovka aplikace Vandr: souhrn cesty do Gruzie s termínem, dopravou, místy, útratou a běžícím hlasováním",
         title: "Plánuj s partou. Chytře.",
         text: "O termínu i dopravě se hlasuje a výsledek se sám zapíše do plánu. Vandr rozdělí místa do dnů podle toho, co je blízko, a pohlídá, kdo komu kolik dluží.",
         points: [
@@ -103,6 +106,7 @@ export const copy = {
       },
       {
         screen: "planovac",
+        alt: "Obrazovka aplikace Vandr: plánovač s cestami a skrytými poklady od přátel na mapě",
         title: "Skryté poklady od kamarádů.",
         text: "Místa, kam tě poslal kamarád, ne cestovka. Od přátel, jejich přátel a veřejná. Co je turistická past, lidé sami vyřadí.",
         points: [
@@ -113,6 +117,7 @@ export const copy = {
       },
       {
         screen: "skupina",
+        alt: "Obrazovka aplikace Vandr: skupina cesty po Albánii s chatem, fotkami a trasou na mapě",
         title: "Chat se skupinou. Po návratu report.",
         text: "Posílej fotky a pár slov partě i rodině. Trasa se kreslí sama. Po návratu cestu dokončíš, Vandr z fotek vybere to nejlepší a report máš na profilu.",
         points: [
@@ -166,36 +171,43 @@ export const copy = {
     items: [
       {
         name: "hlasovani",
+        alt: "Obrazovka aplikace Vandr: hlasování ve skupině, čím se po Gruzii přesouvat",
         title: "Hlasování",
         text: "Termín, doprava, cokoli. Rozhodne parta.",
       },
       {
         name: "rozvrh",
+        alt: "Obrazovka aplikace Vandr: návrh rozvrhu, místa rozdělená do dnů s časy přesunů",
         title: "Návrh rozvrhu",
         text: "Místa do dnů po nejkratší trase.",
       },
       {
         name: "vydaje",
+        alt: "Obrazovka aplikace Vandr: výdaje skupiny a přehled, kdo komu kolik dluží",
         title: "Výdaje",
         text: "Kdo co platil a kdo komu dluží.",
       },
       {
         name: "gem",
+        alt: "Obrazovka aplikace Vandr: skrytý poklad Gergeti v Gruzii s fotkou a recenzí",
         title: "Skrytý poklad",
         text: "Lajky, recenze a hlas Turistické.",
       },
       {
         name: "kontrola",
+        alt: "Obrazovka aplikace Vandr: výběr nejlepších fotek a textů z cesty do reportu",
         title: "Výběr do reportu",
         text: "To nejlepší z cesty vybere Vandr.",
       },
       {
         name: "report",
+        alt: "Obrazovka aplikace Vandr: report z cesty po Kavkaze s fotkami, čísly a trasou",
         title: "Report",
         text: "Fotky, texty a trasa z jedné cesty.",
       },
       {
         name: "chaty",
+        alt: "Obrazovka aplikace Vandr: seznam chatů, běžících a plánovaných cest",
         title: "Chaty a cesty",
         text: "Plánované i běžící cesty na jednom místě.",
       },

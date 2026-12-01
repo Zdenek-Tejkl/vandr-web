@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { downloadPath, iosWaitlist, site, stores } from "@/lib/config";
+import { downloadPath, iosWaitlist, site } from "@/lib/config";
 import { copy } from "@/lib/copy";
+import { homeStructuredData } from "@/lib/seo";
 import { Logo } from "./Brand";
 import { DownloadButton, IphoneWaitlist, PlayBadge, StickyCta } from "./Download";
 import { CheckIcon, ChevronIcon } from "./Icons";
@@ -16,27 +17,15 @@ import { Qr } from "./Qr";
 // Co se komu ukáže, řídí třídy os-* podle html[data-os] (skript v layout.tsx), takže stránka
 // zůstává statická a nic neproblikne. Bez skriptu se ukáže verze pro počítač.
 export function Landing({ refCode }: { refCode?: string } = {}) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    name: site.name,
-    url: site.url,
-    image: `${site.url}/logo.png`,
-    description: copy.description,
-    applicationCategory: "TravelApplication",
-    operatingSystem: "iOS, Android",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "CZK" },
-    installUrl: `${site.url}${downloadPath}`,
-    sameAs: [site.instagram, site.tiktok, stores.ios, stores.android].filter(
-      Boolean,
-    ),
-  };
+  const jsonLd = homeStructuredData();
 
   return (
     <JoinProvider refCode={refCode}>
       <header className="top">
         <div className="wrap top-in">
-          <Link href="/" className="top-logo" aria-label="Vandr">
+          {/* prefetch={false}: logo vede na stránku, na které návštěvník už je. Next by ji jinak
+              hned po načtení stahoval podruhé (dva zbytečné dotazy na mobilních datech). */}
+          <Link href="/" className="top-logo" aria-label="Vandr" prefetch={false}>
             <Logo id="cat-top" />
           </Link>
           <DownloadButton place="top" />
@@ -80,7 +69,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
                 screen="souhrn"
                 alt=""
                 sizes="(min-width: 1024px) 280px, 64vw"
-                priority
+                lcp
                 className="phone-front"
               />
             </div>
@@ -138,7 +127,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
                 <li key={s.screen} className="pillar">
                   <Phone
                     screen={s.screen}
-                    alt={`${s.title} ${s.text}`}
+                    alt={s.alt}
                     sizes="(min-width: 1024px) 270px, 62vw"
                   />
                   <div className="pillar-text">
@@ -210,13 +199,15 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
             <p className="eyebrow">{copy.screens.eyebrow}</p>
             <h2 id="screens-title">{copy.screens.title}</h2>
           </div>
-          <ul className="screens-list">
+          {/* tabIndex: pás se posouvá do stran a bez fokusu by se k dalším obrazovkám
+              klávesnicí nedalo dostat (šipky posouvají jen prvek, který má fokus). */}
+          <ul className="screens-list" tabIndex={0} aria-labelledby="screens-title">
             {copy.screens.items.map((item) => (
               <li key={item.name}>
                 <figure>
                   <Phone
                     screen={item.name}
-                    alt={`${item.title}: ${item.text}`}
+                    alt={item.alt}
                     sizes="(min-width: 1024px) 210px, 56vw"
                   />
                   <figcaption>
@@ -262,7 +253,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
               </div>
             </div>
             <div className="qr-card os-only-desktop">
-              <Qr value={`${site.url}${downloadPath}?utm_source=qr`} label={copy.download.qrAlt} />
+              <Qr value={`${site.shortUrl}${downloadPath}?utm_source=qr`} label={copy.download.qrAlt} />
               <p>
                 <b>{copy.download.qrTitle}</b>
                 {copy.download.qrText}

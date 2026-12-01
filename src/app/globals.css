@@ -619,6 +619,12 @@ a.store:hover {
   display: none;
 }
 
+/* Pás obrazovek jde posouvat i klávesnicí (tabindex v Landing.tsx). Obrys při fokusu dovnitř,
+   pás je přes celou šířku a vnější obrys by se ořízl. Myš ani dotyk ho neuvidí. */
+.screens-list:focus-visible {
+  outline-offset: -3px;
+}
+
 .screens-list li {
   flex: 0 0 56vw;
   max-width: 230px;
@@ -1043,7 +1049,9 @@ a.store:hover {
 
 .foot-copy {
   order: 3;
-  color: #a5b0a7;
+  /* Kontrast 4,55 : 1 na lesní zelené (WCAG AA chce u malého textu aspoň 4,5 : 1).
+     Dřívější #a5b0a7 měla 4,3 : 1. Okem je rozdíl neznatelný. */
+  color: #aab5ac;
   font-size: 12px;
 }
 
@@ -1686,7 +1694,9 @@ a.store:hover {
 
 .join input::placeholder,
 .question input::placeholder {
-  color: #7c867e;
+  /* Kontrast 4,57 : 1 na světlém poli (WCAG AA). Dřívější #7c867e měla 3,4 : 1,
+     na slunci a pro slabší zrak nečitelná nápověda. */
+  color: #677169;
 }
 
 .join input:focus-visible {
@@ -1795,6 +1805,9 @@ a.store:hover {
 .thanks-hero h1 {
   font-size: 36px;
   font-weight: 800;
+  /* Po zápisu sem skočí fokus, ať čtečka potvrzení přečte (ThankYou.tsx). Nadpis není
+     ovládací prvek, obrys kolem něj by jen mátl. */
+  outline: none;
 }
 
 .thanks-hero .eyebrow {

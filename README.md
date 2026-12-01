@@ -15,12 +15,15 @@ potřebujeme jen pro Apple aplikace, jinak ke stažení na Google Play dej tak o
   - **Počítač** (i bez JavaScriptu): odznak Google Play, QR kód a dole waiting list pro iPhone
 - `vandr.world/stahnout`: jeden odkaz do bia, QR kódu a reklam. Android přesměruje na Google Play, iPhone (bez App Storu) a počítač na `/#stahnout`
 - Tlačítko ke stažení je vidět pořád: v horní liště, v liště dole na mobilu (po odjetí hlavního tlačítka) a na konci stránky
-- `vandr.world/p/<kód>`: pozvánka do skupiny cesty. Kdo aplikaci nemá, stáhne si ji (iPhone dostane waiting list) (zdroj `invite` a kód jdou do obchodu), kdo ji má, otevře pozvánku rovnou v ní (`vandr://p/<kód>`). Ukazuje jen název cesty a kdo zve (funkce `get_invite_public` v databázi), bez databáze obecný text. Na počítači QR kód s odkazem, stránky nejsou pro vyhledávače
+- `vandr.world/p/<kód>`: pozvánka do skupiny cesty. Kdo aplikaci nemá, stáhne si ji (iPhone dostane waiting list) (zdroj `invite` a kód jdou do obchodu), kdo ji má, otevře pozvánku rovnou v ní (`vandr://p/<kód>`). Ukazuje jen název cesty a kdo zve (funkce `get_invite_public` v databázi), bez databáze obecný text. Na počítači QR kód s odkazem, stránky nejsou pro vyhledávače, náhled odkazu (obrázek pro WhatsApp a Messenger) ale mají
 - Zdroj návštěvy (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`) se předá obchodu: Google Play v parametru `referrer`, App Store v `ct`
 - Měření kliknutí: Vercel Web Analytics, událost `download_click` s obchodem a místem na stránce, u pozvánky `invite_click` (bez cookies)
 - Obsah: tři čísla, příběh z Balkánu, tři hlavní věci (plánovač, skryté poklady, chat se skupinou a report), čtyři kroky, profil s globusem (země, kde jsi byl i žil, odznaky, úrovně Turista až Světoběžník), obrazovky aplikace, krátké otázky a odpovědi
 - Na počítači QR kód (kreslí se na serveru), v Safari na iPhonu lišta Otevřít v App Store (až bude odkaz)
-- SEO: title, description, Open Graph 1200 × 630, Twitter card, JSON-LD `MobileApplication`, robots.txt, sitemap.xml
+- `vandr.world/@jmeno` (odkaz na profil, který si lidé z aplikace dávají do bia na Instagramu), `vandr.world/post/<id>` a `vandr.world/trip/<id>` (sdílení z aplikace): web pro ně zatím vlastní stránku nemá, proto vedou na úvod se zdrojem návštěvy (`utm_source=profil` a jméno v `utm_campaign`, nebo `utm_source=sdileni`), ne na 404. Přesměrování je v `next.config.ts`
+- SEO: title, description, kanonická adresa, Open Graph 1200 × 630 a Twitter card u každé stránky (`pageMetadata` v `src/lib/seo.ts`), JSON-LD jako jeden graf (`Organization`, `WebSite`, `WebPage`, `MobileApplication` s odkazem na Google Play, `FAQPage`), robots.txt, sitemap.xml
+- Kanonická adresa je `https://www.vandr.world` (holá doména se na ni přesměruje). QR kódy a text v e-mailu nesou krátkou `vandr.world` (`site.shortUrl`)
+- Co do vyhledávače nepatří (`/p/`, `/odhlasit`, `/potvrdit`, `/auth`, `/admin`, `/api/`, `/stahnout`): značka `noindex` a hlavička `X-Robots-Tag`. V robots.txt je zakázané jen `/api/` a `/stahnout`, jinak by robot zákaz indexace neviděl. Náhledy z Vercelu (preview) mají v robots.txt zákaz všeho
 - Microsoft Clarity až po souhlasu (malý pruh dole)
 - Zásady ochrany osobních údajů (`/zasady-ochrany-osobnich-udaju`)
 
@@ -49,6 +52,7 @@ npm run lint
 ## Ukázky aplikace
 
 Obrazovky v `public/screens` (stránka) a `src/assets/screens` (náhled odkazu) jsou snímky z demo režimu aplikace.
+Stránka je bere přes `src/components/Phone.tsx` (import souboru, adresa s otiskem obsahu). Nová obrazovka se přidá tam a do `copy.ts` i s popisem `alt` (co obrazovka ukazuje).
 Po změně grafiky aplikace se vygenerují znovu:
 
 ```bash

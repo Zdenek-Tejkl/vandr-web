@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/Brand";
 import { site } from "@/lib/config";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Smazání účtu · Vandr",
   description:
     "Jak smazat účet v aplikaci Vandr a všechna data k němu, i bez aplikace.",
-  alternates: { canonical: "/smazani-uctu" },
-};
+  path: "/smazani-uctu",
+});
 
 // Stránka pro Google Play (Bezpečnost dat: odkaz na smazání účtu bez instalace aplikace).
 export default function DeleteAccountPage() {

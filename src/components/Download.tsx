@@ -140,12 +140,14 @@ export function StickyCta({ watch, hideAt }: { watch: string; hideAt: string }) 
       b.disconnect();
     };
   }, [watch, hideAt]);
+  // aside s popiskem: lišta leží mimo <main> a čtečky obrazovky by ji jinak braly jako obsah
+  // bez místa na stránce. Vzhled je stejný (styluje se třídou .sticky).
   return (
-    <div className={`sticky${show ? " sticky-on" : ""}`} inert={!show}>
+    <aside className={`sticky${show ? " sticky-on" : ""}`} inert={!show} aria-label={copy.download.primary}>
       <span className="sticky-text">
         <b>Vandr</b> {copy.hero.main} {copy.hero.accent}
       </span>
       <DownloadButton place="sticky" />
-    </div>
+    </aside>
   );
 }

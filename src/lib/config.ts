@@ -1,9 +1,20 @@
 // NEXT_PUBLIC_CONTROLLER="Název | IČO | adresa" jedním řádkem, nebo tři samostatné proměnné níže.
 const controllerLine = (process.env.NEXT_PUBLIC_CONTROLLER || "").split("|").map((s) => s.trim());
 
+// Web odpovídá na adrese s www: holou doménu vandr.world Vercel přesměruje (308) na www.vandr.world.
+// Kanonická adresa, og:url, sitemap a odkazy v e-mailech proto musí být s www. Jinak míří na
+// přesměrování: vyhledávač dostane dva různé signály a odhlášení jedním klikem z e-mailu (POST)
+// by přes přesměrování nemuselo projít. Holá doména zůstává jen tam, kde ji čte člověk
+// (site.shortUrl: QR kódy, text v e-mailu). Kdyby se hlavní doména ve Vercelu někdy otočila
+// (www → holá), stačí smazat withWww.
+const withWww = (url: string) => url.replace(/^https:\/\/vandr\.world(?=\/|$)/, "https://www.vandr.world");
+const siteUrl = withWww((process.env.NEXT_PUBLIC_SITE_URL || "https://www.vandr.world").replace(/\/$/, ""));
+
 export const site = {
   name: "Vandr",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://vandr.world").replace(/\/$/, ""),
+  url: siteUrl,
+  // Krátká adresa pro lidi a QR kódy (bez www, kratší kód). Přesměruje se na url.
+  shortUrl: siteUrl.replace(/^https:\/\/www\.vandr\.world(?=\/|$)/, "https://vandr.world"),
   instagram: "https://www.instagram.com/vandr.world/",
   tiktok: "https://www.tiktok.com/@vandr.world",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "ahoj@vandr.world",

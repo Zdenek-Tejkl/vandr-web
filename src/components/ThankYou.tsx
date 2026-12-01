@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { copy } from "@/lib/copy";
 import type { JoinResult } from "@/lib/types";
 import { CatGlobe, Logo } from "./Brand";
@@ -14,6 +14,14 @@ export function ThankYou({ result, onBack }: { result: JoinResult; onBack: () =>
   const [answered, setAnswered] = useState(false);
   const [sending, setSending] = useState(false);
   const t = copy.thanks;
+
+  // Děkovná obrazovka vymění celou stránku, ale fokus by zůstal viset na formuláři, který už
+  // neexistuje: čtečka obrazovky by neřekla nic a klávesnice by začínala odnikud. Proto fokus
+  // na nadpis s potvrzením (čtečka ho přečte, Tab pokračuje od něj).
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true });
+  }, []);
 
   async function onAnswer(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,7 +49,9 @@ export function ThankYou({ result, onBack }: { result: JoinResult; onBack: () =>
             <span className="thanks-cat">
               <CatGlobe id="cat-thanks" size={60} />
             </span>
-            <h1 aria-live="polite">{result.status === "exists" ? t.exists : t.created}</h1>
+            <h1 ref={title} tabIndex={-1}>
+              {result.status === "exists" ? t.exists : t.created}
+            </h1>
             <p className="thanks-lede">{t.text}</p>
           </div>
         </div>
