@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
 import { isProduction } from "./env";
+import { createCompatRpc } from "./rpc-compat";
 import { emailKey } from "./validate";
 
 // Databáze: Supabase, schéma "vandr" (oddělené od ostatních projektů).
@@ -61,12 +62,16 @@ function db() {
 
 export const isDemo = () => db() === null && !isProduction();
 
-async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
+// Parametry z pozdějších migrací jdou jako volitelné (třetí argument): když je živá databáze
+// ještě nezná, zavolá se funkce bez nich místo chyby 404. Podrobně v rpc-compat.ts.
+const compatRpc = createCompatRpc((fn, args) => {
   const c = db();
   if (!c) throw new Error("Supabase is not configured");
-  const { data, error } = await c.rpc(fn, args);
-  if (error) throw new Error(`${fn}: ${error.message}`);
-  return data as T;
+  return c.rpc(fn, args);
+});
+
+async function rpc<T>(fn: string, args: Record<string, unknown>, optional: readonly string[] = []): Promise<T> {
+  return (await compatRpc(fn, args, optional)) as T;
 }
 
 // ---- Demo režim ---------------------------------------------------------
@@ -138,6 +143,8 @@ function demoJoin(input: JoinInput): RawJoin {
 
 export async function joinWaitlist(input: JoinInput): Promise<RawJoin> {
   if (isDemo()) return demoJoin(input);
+  // p_resend přidala migrace 20261015000000 (nové poslání uvítacího e-mailu). Starší funkce
+  // zápis uloží taky, jen e-mail existujícímu zápisu znovu nepošle.
   return rpc<RawJoin>("waitlist_join", {
     p_email: input.email,
     p_ref: input.ref,
@@ -149,7 +156,7 @@ export async function joinWaitlist(input: JoinInput): Promise<RawJoin> {
     p_ip_hash: input.ipHash,
     p_require_confirm: input.requireConfirm,
     p_resend: input.resend,
-  });
+  }, ["p_resend"]);
 }
 
 export async function confirmEmail(code: string, token: string): Promise<RawJoin | null> {
@@ -209,6 +216,8 @@ export async function logView(input: ViewInput): Promise<void> {
     demo.views += 1;
     return;
   }
+  // p_ip_hash přidala migrace 20261015000000 (limit návštěv z jedné IP). Starší funkce návštěvu
+  // započítá bez limitu.
   await rpc("waitlist_log_view", {
     p_variant: input.variant,
     p_utm_source: input.utmSource,
@@ -216,7 +225,7 @@ export async function logView(input: ViewInput): Promise<void> {
     p_utm_content: input.utmContent,
     p_has_ref: input.hasRef,
     p_ip_hash: input.ipHash,
-  });
+  }, ["p_ip_hash"]);
 }
 
 // Existuje pozvánkový kód? Při výpadku databáze raději ano, ať se pozvánka neztratí.

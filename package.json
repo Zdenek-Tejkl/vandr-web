@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "build:icons": "node scripts/build-icons.mjs",
     "build:screens": "node scripts/build-screens.mjs",
-    "test": "node --test scripts/test-download.mjs"
+    "test": "node --test scripts/test-download.mjs scripts/test-rpc-compat.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.117.2",

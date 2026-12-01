@@ -41,7 +41,7 @@ NEXT_PUBLIC_APP_STORE_URL=
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm test           # logika stažení (zařízení, obchod, zdroj návštěvy)
+npm test           # logika stažení (zařízení, obchod, zdroj návštěvy) a volání databáze
 npm run typecheck
 npm run lint
 ```
@@ -74,6 +74,8 @@ APP_URL=http://localhost:4173 npm run build:screens
 
 - Projekt Supabase **cesta-dobrodruha**, vše pro Vandr ve schématu **`vandr`**
 - Nové soubory v `supabase/migrations` se po pushi na main samy pustí do živé databáze (GitHub Actions, `.github/workflows/db-migrate.yml`, secret `SUPABASE_DB_URL`). Přidávat jen zpětně kompatibilní migrace
+- Secret `SUPABASE_DB_URL` musí být nastavený **v tomhle repu** (Settings > Secrets and variables > Actions). Repo aplikace má vlastní a sem se nepřenáší. Bez něj workflow skončí chybou „Chybí secret SUPABASE_DB_URL“ a migrace se nepustí. Po doplnění stačí Actions > DB migrace > Run workflow
+- Web počítá s tím, že databáze může být o migraci pozadu: parametry funkcí přidané pozdější migrací posílá jako volitelné (`src/lib/rpc-compat.ts`). Když je databáze nezná, zavolá funkci bez nich, místo aby zápis na waiting list nebo počítání návštěv skončily chybou 404. Nový parametr funkce proto vždy přidat i do seznamu volitelných u volání v `src/lib/waitlist.ts`
 
 ## Nasazení na Vercel
 
