@@ -13,6 +13,21 @@ export function normalizeInviteCode(raw: string | null | undefined): string | nu
   return `${bare.slice(0, 4)}-${bare.slice(4)}`;
 }
 
+/**
+ * Kód z části adresy /p/<kód>, společně pro stránku i její metadata. Zápis %XX dekóduje.
+ * Poškozený zápis (useknutý nebo přepsaný odkaz) nevyhodí výjimku, jen se kód nepozná a stránka
+ * řekne, že odkaz nesedí. Úplně rozbitou adresu (/p/%zz) odmítne už Next, sem se nedostane.
+ */
+export function inviteCodeFromPath(segment: string): string | null {
+  let text = segment;
+  try {
+    text = decodeURIComponent(segment);
+  } catch {
+    // neplatné %XX: zkusíme to s tím, co přišlo
+  }
+  return normalizeInviteCode(text);
+}
+
 /** Odkaz, který otevře pozvánku rovnou v aplikaci (kdo ji nemá, tomu neudělá nic). */
 export function inviteAppLink(code: string): string {
   return `vandr://p/${code}`;

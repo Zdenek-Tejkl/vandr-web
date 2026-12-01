@@ -11,6 +11,11 @@ type PageSeo = {
   path?: string;
   /** false = stránka do vyhledávače nepatří (pozvánky, odhlášení, administrace). */
   index?: boolean;
+  /**
+   * og:url u stránky mimo vyhledávač, která se ale posílá odkazem (pozvánka). Kanonickou adresu
+   * tím nedostane. WhatsApp bere og:url jako jednu z povinných značek náhledu odkazu.
+   */
+  sharePath?: string;
 };
 
 /** Popis obrázku náhledu odkazu (src/app/opengraph-image.tsx). */
@@ -29,10 +34,11 @@ const ogImage = { url: "/opengraph-image", width: 1200, height: 630, type: "imag
  * všechno včetně kanonické adresy a og:url úvodní stránky: zásady a smazání účtu se pak hlásily
  * jako kopie úvodu. Proto tady každá stránka dostane celou sadu.
  */
-export function pageMetadata({ title, description, path, index = true }: PageSeo): Metadata {
+export function pageMetadata({ title, description, path, index = true, sharePath }: PageSeo): Metadata {
   const text = description ? { description } : {};
   // Kanonickou adresu má jen stránka, která do vyhledávače patří.
   const canonical = index && path ? path : null;
+  const ogUrl = canonical ?? sharePath ?? null;
   return {
     title,
     ...text,
@@ -44,7 +50,7 @@ export function pageMetadata({ title, description, path, index = true }: PageSeo
       siteName: site.name,
       title,
       ...text,
-      ...(canonical ? { url: canonical } : {}),
+      ...(ogUrl ? { url: ogUrl } : {}),
       images: [ogImage],
     },
     twitter: { card: "summary_large_image", title, ...text, images: [ogImage] },
