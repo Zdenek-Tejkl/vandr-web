@@ -1,33 +1,34 @@
-// Všechny texty webu na jednom místě (čeština).
+// Všechny texty webu na jednom místě (čeština, tykání, bez dlouhých pomlček).
 
 export const copy = {
-  title: "Vandr · Cestujte spolu. Od plánu po report.",
+  title: "Vandr · Cestuj s partou. Od plánu po report.",
   description:
-    "Naplánujte cestu s kamarády, najděte hidden gems od lidí, kterým věříte, a každý večer pošlete domů, co jste zažili. Vandr zdarma pro Android a iPhone.",
+    "Naplánuj cestu s kamarády, najdi skryté poklady od lidí, kterým věříš, a každý večer pošli domů, co jste zažili. Vandr zdarma na Google Play, na iPhone chystáme.",
 
   hero: {
-    main: "Cestujte spolu.",
+    main: "Cestuj s partou.",
     accent: "Od plánu po report.",
-    sub: "Jedna skupina pro celou cestu. Spolu ji naplánujete, najdete místa, o kterých ví jen kamarádi, a každý večer pošlete domů, co jste zažili.",
+    sub: "Jedna skupina pro celou cestu. Spolu ji naplánujete, najdete skryté poklady od kamarádů a každý večer pošlete domů, co jste zažili.",
     alt: "Aplikace Vandr: souhrn plánované cesty a skupina cesty s trasou na mapě",
   },
 
   download: {
     primary: "Stáhnout zdarma",
-    ios: "Stáhnout pro iPhone",
-    android: "Stáhnout pro Android",
-    appStore: "App Store",
+    android: "Stáhnout na Google Play",
     googlePlay: "Google Play",
-    storePrefix: "Stáhnout v",
-    storePrefixPlay: "Stáhnout na",
-    soon: "Brzy",
-    soonTitle: "Už brzy v App Store a na Google Play",
-    soonText: "Dej nám follow na Instagramu, dáme tam vědět první.",
-    note: "Zdarma a bez reklam. Účet máš za minutu.",
+    appStore: "Stáhnout v App Store",
     top: "Stáhnout",
+    topIos: "Nech e-mail",
+    note: "Zdarma a bez reklam. Účet máš za minutu.",
     qrTitle: "Naskenuj telefonem",
-    qrText: "Otevře se ti rovnou tvůj obchod.",
+    qrText: "Na Androidu tě pošle rovnou na Google Play.",
     qrAlt: "QR kód ke stažení aplikace Vandr",
+    iphoneAsk: "Máš iPhone?",
+    iphoneLink: "Máš iPhone? Nech nám e-mail.",
+    // Majitel 26. 11. 2026: waiting list jen pro iPhone, věta doslova ze zadání.
+    iphone: "Na iPhone chystáme. Nech nám e-mail, ozveme se.",
+    iphoneNote: "Napíšeme ti jednou, až bude Vandr v App Storu. Žádný spam.",
+    trademark: "Google Play a logo Google Play jsou ochranné známky společnosti Google LLC.",
   },
 
   invite: {
@@ -77,7 +78,7 @@ export const copy = {
 
   facts: [
     { n: "1", label: "skupina od nápadu po report" },
-    { n: "70 000+", label: "míst a hidden gems po světě" },
+    { n: "70 000+", label: "míst a skrytých pokladů po světě" },
     { n: "0", label: "reklam" },
   ],
 
@@ -102,14 +103,17 @@ export const copy = {
     ],
   },
 
+  // alt u obrazovek aplikace: popis obrázku pro čtečky a vyhledávače (co obrazovka ukazuje),
+  // ne opakování nadpisu a textu vedle. Na stránce není vidět.
   pillars: {
     eyebrow: "Co Vandr umí",
     title: "Tři věci, kvůli kterým ho budeš mít v telefonu.",
     items: [
       {
         screen: "souhrn",
-        title: "Plánujte spolu. Chytře.",
-        text: "Hlasujte o termínu i dopravě, výsledek se sám zapíše do plánu. Vandr rozdělí místa do dnů podle toho, co je blízko, a pohlídá, kdo komu kolik dluží.",
+        alt: "Obrazovka aplikace Vandr: souhrn cesty do Gruzie s termínem, dopravou, místy, útratou a běžícím hlasováním",
+        title: "Plánuj s partou. Chytře.",
+        text: "O termínu i dopravě se hlasuje a výsledek se sám zapíše do plánu. Vandr rozdělí místa do dnů podle toho, co je blízko, a pohlídá, kdo komu kolik dluží.",
         points: [
           "Hlasování o termínu, dopravě i čemkoli",
           "Návrh rozvrhu po nejkratší trase",
@@ -118,20 +122,22 @@ export const copy = {
       },
       {
         screen: "planovac",
-        title: "Hidden gems od kamarádů.",
+        alt: "Obrazovka aplikace Vandr: plánovač s cestami a skrytými poklady od přátel na mapě",
+        title: "Skryté poklady od kamarádů.",
         text: "Místa, kam tě poslal kamarád, ne cestovka. Od přátel, jejich přátel a veřejná. Co je turistická past, lidé sami vyřadí.",
         points: [
-          "Gemy jako lajky, recenze s fotkou",
+          "Poklady jako lajky, recenze s fotkou",
           "Hlas Turistické vyřadí přeplněná místa",
           "Jedním ťuknutím do plánu cesty",
         ],
       },
       {
         screen: "skupina",
-        title: "Každý večer domů. Po návratu report.",
-        text: "Posílej fotky a pár slov partě i rodině. Trasa se kreslí sama. Po návratu cestu dokončíš, Vandr vybere to nejlepší a report máš na profilu.",
+        alt: "Obrazovka aplikace Vandr: skupina cesty po Albánii s chatem, fotkami a trasou na mapě",
+        title: "Chat se skupinou. Po návratu report.",
+        text: "Posílej fotky a pár slov partě i rodině. Trasa se kreslí sama. Po návratu cestu dokončíš, Vandr z fotek vybere to nejlepší a report máš na profilu.",
         points: [
-          "Parta vidí plán, rodina jen to, co pošleš všem",
+          "Chat pro partu, rodina vidí jen to, co pošleš všem",
           "Fotky v plné kvalitě mezi iPhonem a Androidem",
           "Report z cesty i obrázek na Instagram",
         ],
@@ -164,14 +170,15 @@ export const copy = {
 
   planet: {
     eyebrow: "Po cestě",
-    title: "Celý tvůj svět na jedné planetě.",
-    text: "Každá dokončená cesta se přidá na profil. Země se rozsvítí, přibudou kilometry, statistiky a achievementy.",
+    title: "Celý tvůj svět na jednom globusu.",
+    text: "Každá cesta se přidá na profil. Země se rozsvítí, přibudou kilometry, odznaky a body.",
     points: [
-      "Planeta, kilometry a procenta světa",
-      "Achievementy za země, cesty a hidden gems",
+      "Navštívené země i ty, kde jsi žil(a)",
+      "Starší cesty nahraješ z fotek, místa se doplní sama",
+      "Odznaky a úrovně od Turisty po Světoběžníka",
       "Profil soukromý, nebo pro všechny. Rozhoduješ ty",
     ],
-    alt: "Profil ve Vandru: planeta s navštívenými zeměmi, statistiky a achievementy",
+    alt: "Profil ve Vandru: globus s navštívenými zeměmi, statistiky a odznaky",
   },
 
   screens: {
@@ -180,36 +187,43 @@ export const copy = {
     items: [
       {
         name: "hlasovani",
+        alt: "Obrazovka aplikace Vandr: hlasování ve skupině, čím se po Gruzii přesouvat",
         title: "Hlasování",
         text: "Termín, doprava, cokoli. Rozhodne parta.",
       },
       {
         name: "rozvrh",
+        alt: "Obrazovka aplikace Vandr: návrh rozvrhu, místa rozdělená do dnů s časy přesunů",
         title: "Návrh rozvrhu",
         text: "Místa do dnů po nejkratší trase.",
       },
       {
         name: "vydaje",
+        alt: "Obrazovka aplikace Vandr: výdaje skupiny a přehled, kdo komu kolik dluží",
         title: "Výdaje",
         text: "Kdo co platil a kdo komu dluží.",
       },
       {
         name: "gem",
-        title: "Hidden gem",
-        text: "Gemy, recenze a hlas Turistické.",
+        alt: "Obrazovka aplikace Vandr: skrytý poklad Gergeti v Gruzii s fotkou a recenzí",
+        title: "Skrytý poklad",
+        text: "Lajky, recenze a hlas Turistické.",
       },
       {
         name: "kontrola",
+        alt: "Obrazovka aplikace Vandr: výběr nejlepších fotek a textů z cesty do reportu",
         title: "Výběr do reportu",
         text: "To nejlepší z cesty vybere Vandr.",
       },
       {
         name: "report",
+        alt: "Obrazovka aplikace Vandr: report z cesty po Kavkaze s fotkami, čísly a trasou",
         title: "Report",
         text: "Fotky, texty a trasa z jedné cesty.",
       },
       {
         name: "chaty",
+        alt: "Obrazovka aplikace Vandr: seznam chatů, běžících a plánovaných cest",
         title: "Chaty a cesty",
         text: "Plánované i běžící cesty na jednom místě.",
       },
@@ -238,7 +252,7 @@ export const copy = {
       },
       {
         q: "Na čem Vandr běží?",
-        a: "Na Androidu. Verze pro iPhone je na cestě.",
+        a: "Na Androidu, stáhneš ho z Google Play. Na iPhone chystáme: nech nám e-mail a ozveme se.",
       },
     ],
   },
@@ -250,11 +264,41 @@ export const copy = {
 
   instagram: {
     title: "Sleduj nás na Instagramu",
-    text: "Ukázky z aplikace, hidden gems a novinky.",
+    text: "Ukázky z aplikace, skryté poklady a novinky.",
     handle: "@vandr.world",
     cta: "Sledovat",
+  },
+
+  // Waiting list pro iPhone (formulář, chyby, děkovná obrazovka).
+  emailLabel: "Tvůj e-mail",
+  placeholder: "tvuj@email.cz",
+  button: "Chci Vandr na iPhone",
+  buttonBusy: "Zapisuju…",
+
+  errors: {
+    invalid: "Tohle nevypadá jako e-mail. Zkontroluj zavináč a tečku.",
+    typo: (s: string) => `Nemáš na mysli ${s}? Oprav to a zkus znovu.`,
+    typoGeneric: "Zkontroluj prosím, jestli je e-mail napsaný správně.",
+    disposable: "Jednorázové schránky nebereme. Zadej prosím svůj běžný e-mail.",
+    noMx: "Tahle doména nepřijímá poštu. Zkontroluj část za zavináčem.",
+    server: "Nepovedlo se to uložit. Zkus to prosím znovu za chvíli.",
+    rateLimited: "Moc pokusů najednou. Zkus to prosím za pár minut.",
+  },
+
+  thanks: {
+    created: "Jsi na seznamu!",
+    exists: "Tenhle e-mail už na seznamu je.",
+    text: "Napíšeme ti, až bude Vandr v App Storu.",
+    question: "Kam jedeš příště?",
+    questionOptional: "(nepovinné)",
+    questionPlaceholder: "Třeba Gruzie",
+    questionSend: "Uložit",
+    questionThanks: "Díky! Připravíme tipy i pro tebe.",
+    back: "Zpět na úvod",
   },
 
   privacyLink: "Zásady ochrany osobních údajů",
   footer: "© 2026 Vandr · vandr.world",
 };
+
+export const formatNumber = (n: number) => new Intl.NumberFormat("cs-CZ").format(n);

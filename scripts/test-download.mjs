@@ -56,7 +56,7 @@ test("bez zdroje je návštěva z webu", () => {
 
 // ---- Pozvánka do skupiny (src/lib/invite.ts) ----
 
-const { INVITE_ALPHABET, inviteAppLink, inviteUtm, normalizeInviteCode } = await import("../src/lib/invite.ts");
+const { INVITE_ALPHABET, inviteAppLink, inviteCodeFromPath, inviteUtm, normalizeInviteCode } = await import("../src/lib/invite.ts");
 
 test("kód pozvánky: jednotný tvar bez ohledu na to, jak přišel", () => {
   assert.equal(normalizeInviteCode("K7M2-XQ9D"), "K7M2-XQ9D");
@@ -84,4 +84,12 @@ test("pozvánka: odkaz do aplikace a zdroj návštěvy do obchodů", () => {
   assert.equal(ref.get("utm_source"), "invite");
   assert.equal(ref.get("utm_campaign"), "K7M2XQ9D");
   assert.equal(new URL(storeUrl("ios", stores, inviteUtm("K7M2-XQ9D"))).searchParams.get("ct"), "invite-K7M2XQ9D");
+});
+
+test("kód pozvánky z adresy: zápis %XX se dekóduje, poškozený nevyhodí výjimku", () => {
+  assert.equal(inviteCodeFromPath("ABCD%2DEFGH"), "ABCD-EFGH");
+  assert.equal(inviteCodeFromPath("abcd-efgh"), "ABCD-EFGH");
+  assert.equal(inviteCodeFromPath("%zz"), null);
+  assert.equal(inviteCodeFromPath("%E0%A4%A"), null);
+  assert.equal(inviteCodeFromPath("ABCD-EFG%"), null);
 });

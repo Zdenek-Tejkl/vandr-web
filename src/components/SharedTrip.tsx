@@ -3,7 +3,8 @@ import Link from "next/link";
 import { copy } from "@/lib/copy";
 import type { SharedTrip } from "@/lib/tripShareData";
 import { Logo } from "./Brand";
-import { DownloadButton, StoreButtons } from "./Download";
+import { DownloadButton, IphoneWaitlist, PlayBadge } from "./Download";
+import { JoinProvider } from "./JoinProvider";
 
 const utm = { source: "cesta", medium: "odkaz", campaign: "blizci" };
 
@@ -31,13 +32,13 @@ export function SharedTripPage({ trip, ok }: { trip: SharedTrip | null; ok: bool
   const dates = show ? dateRange(show.startDate, show.endDate) : null;
 
   return (
-    <>
+    <JoinProvider>
       <header className="top">
         <div className="wrap top-in">
           <Link href="/" className="top-logo" aria-label="Vandr">
             <Logo id="cat-top" />
           </Link>
-          <DownloadButton place="top" size="sm" utm={utm} />
+          <DownloadButton place="top" utm={utm} />
         </div>
       </header>
 
@@ -92,7 +93,12 @@ export function SharedTripPage({ trip, ok }: { trip: SharedTrip | null; ok: bool
               <section className="card shared-cta">
                 <h2>{c.ctaTitle}</h2>
                 <p>{c.ctaText}</p>
-                <StoreButtons place="trip" utm={utm} />
+                <div className="os-hide-ios">
+                  <PlayBadge place="trip" utm={utm} />
+                </div>
+                <div className="os-only-ios">
+                  <IphoneWaitlist id="email-trip" />
+                </div>
               </section>
             </>
           ) : (
@@ -106,6 +112,6 @@ export function SharedTripPage({ trip, ok }: { trip: SharedTrip | null; ok: bool
           )}
         </div>
       </main>
-    </>
+    </JoinProvider>
   );
 }

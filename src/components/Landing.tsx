@@ -1,40 +1,34 @@
 import Link from "next/link";
-import { downloadPath, isLive, site, stores } from "@/lib/config";
+import { downloadPath, iosWaitlist, site } from "@/lib/config";
 import { copy } from "@/lib/copy";
+import { homeStructuredData } from "@/lib/seo";
 import { Logo } from "./Brand";
-import { DownloadButton, StickyCta, StoreButtons } from "./Download";
-import { CheckIcon, ChevronIcon, PhoneIcon } from "./Icons";
+import { DownloadButton, IphoneWaitlist, PlayBadge, StickyCta } from "./Download";
+import { CheckIcon, ChevronIcon } from "./Icons";
 import { InstagramFollow } from "./InstagramFollow";
+import { JoinProvider } from "./JoinProvider";
 import { Phone } from "./Phone";
 import { Qr } from "./Qr";
 
 // Jedna stránka, jeden cíl: stáhnout aplikaci.
-// Hlavní tlačítko je vidět hned, pak znovu nahoře v liště, dole na mobilu a na konci stránky.
-export function Landing() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MobileApplication",
-    name: site.name,
-    url: site.url,
-    image: `${site.url}/logo.png`,
-    description: copy.description,
-    applicationCategory: "TravelApplication",
-    operatingSystem: "iOS, Android",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "CZK" },
-    ...(isLive ? { installUrl: `${site.url}${downloadPath}` } : {}),
-    sameAs: [site.instagram, site.tiktok, stores.ios, stores.android].filter(
-      Boolean,
-    ),
-  };
+// Android: odznak Google Play hned nahoře, pak v liště, dole na mobilu a na konci stránky.
+// iPhone: Vandr v App Storu zatím není, proto místo tlačítka waiting list (majitel 26. 11. 2026).
+// Počítač: odznak Google Play, QR kód a pod ním waiting list pro iPhone.
+// Co se komu ukáže, řídí třídy os-* podle html[data-os] (skript v layout.tsx), takže stránka
+// zůstává statická a nic neproblikne. Bez skriptu se ukáže verze pro počítač.
+export function Landing({ refCode }: { refCode?: string } = {}) {
+  const jsonLd = homeStructuredData();
 
   return (
-    <>
+    <JoinProvider refCode={refCode}>
       <header className="top">
         <div className="wrap top-in">
-          <Link href="/" className="top-logo" aria-label="Vandr">
+          {/* prefetch={false}: logo vede na stránku, na které návštěvník už je. Next by ji jinak
+              hned po načtení stahoval podruhé (dva zbytečné dotazy na mobilních datech). */}
+          <Link href="/" className="top-logo" aria-label="Vandr" prefetch={false}>
             <Logo id="cat-top" />
           </Link>
-          <DownloadButton place="top" size="sm" />
+          <DownloadButton place="top" />
         </div>
       </header>
 
@@ -48,23 +42,20 @@ export function Landing() {
               </h1>
               <p className="sub">{copy.hero.sub}</p>
               <div className="cta" id="hero-cta">
-                {isLive ? (
-                  <>
-                    <DownloadButton place="hero" />
-                    <StoreButtons place="hero" />
-                    <p className="cta-note">
-                      <CheckIcon size={16} /> {copy.download.note}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="soon">
-                      <PhoneIcon size={20} /> {copy.download.soonTitle}
-                    </p>
-                    <DownloadButton place="hero" />
-                    <p className="cta-note">{copy.download.soonText}</p>
-                  </>
-                )}
+                <div className="os-hide-ios">
+                  <PlayBadge place="hero" />
+                  <p className="cta-note">
+                    <CheckIcon size={16} /> {copy.download.note}
+                  </p>
+                  {iosWaitlist && (
+                    <a className="iphone-link os-only-desktop" href="#iphone">
+                      {copy.download.iphoneLink}
+                    </a>
+                  )}
+                </div>
+                <div className="os-only-ios">
+                  <IphoneWaitlist id="email-hero" primary />
+                </div>
               </div>
             </div>
             <div className="hero-visual" aria-hidden="true">
@@ -78,7 +69,7 @@ export function Landing() {
                 screen="souhrn"
                 alt=""
                 sizes="(min-width: 1024px) 280px, 64vw"
-                priority
+                lcp
                 className="phone-front"
               />
             </div>
@@ -136,7 +127,7 @@ export function Landing() {
                 <li key={s.screen} className="pillar">
                   <Phone
                     screen={s.screen}
-                    alt={`${s.title} ${s.text}`}
+                    alt={s.alt}
                     sizes="(min-width: 1024px) 270px, 62vw"
                   />
                   <div className="pillar-text">
@@ -208,13 +199,15 @@ export function Landing() {
             <p className="eyebrow">{copy.screens.eyebrow}</p>
             <h2 id="screens-title">{copy.screens.title}</h2>
           </div>
-          <ul className="screens-list">
+          {/* tabIndex: pás se posouvá do stran a bez fokusu by se k dalším obrazovkám
+              klávesnicí nedalo dostat (šipky posouvají jen prvek, který má fokus). */}
+          <ul className="screens-list" tabIndex={0} aria-labelledby="screens-title">
             {copy.screens.items.map((item) => (
               <li key={item.name}>
                 <figure>
                   <Phone
                     screen={item.name}
-                    alt={`${item.title}: ${item.text}`}
+                    alt={item.alt}
                     sizes="(min-width: 1024px) 210px, 56vw"
                   />
                   <figcaption>
@@ -251,37 +244,27 @@ export function Landing() {
               <h2 id="final-title">{copy.final.title}</h2>
               <p className="sub">{copy.final.text}</p>
               <div className="cta" id="final-cta">
-                {isLive ? (
-                  <>
-                    <DownloadButton place="final" />
-                    <StoreButtons place="final" />
-                    <p className="cta-note">
-                      <CheckIcon size={16} /> {copy.download.note}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p className="soon">
-                      <PhoneIcon size={20} /> {copy.download.soonTitle}
-                    </p>
-                    <StoreButtons place="final" />
-                    <p className="cta-note">{copy.download.soonText}</p>
-                  </>
-                )}
+                <div className="os-hide-ios">
+                  <PlayBadge place="final" />
+                  <p className="cta-note">
+                    <CheckIcon size={16} /> {copy.download.note}
+                  </p>
+                </div>
               </div>
             </div>
-            {isLive ? (
-              <div className="qr-card">
-                <Qr
-                  value={`${site.url}${downloadPath}?utm_source=qr`}
-                  label={copy.download.qrAlt}
-                />
-                <p>
-                  <b>{copy.download.qrTitle}</b>
-                  {copy.download.qrText}
-                </p>
-              </div>
-            ) : null}
+            <div className="qr-card os-only-desktop">
+              <Qr value={`${site.shortUrl}${downloadPath}?utm_source=qr`} label={copy.download.qrAlt} />
+              <p>
+                <b>{copy.download.qrTitle}</b>
+                {copy.download.qrText}
+              </p>
+            </div>
+          </div>
+          {/* Waiting list pro iPhone: na iPhonu i na počítači, na Androidu ne. */}
+          <div className="wrap os-hide-android" id="iphone">
+            <div className="iphone-card">
+              <IphoneWaitlist id="email-final" ask />
+            </div>
           </div>
           <div className="wrap">
             <InstagramFollow />
@@ -297,6 +280,7 @@ export function Landing() {
             <Link href="/smazani-uctu" className="foot-privacy">
               Smazání účtu
             </Link>
+            <span className="foot-tm">{copy.download.trademark}</span>
             <span className="socials">
               <a href={site.instagram} rel="noopener" target="_blank">
                 Instagram
@@ -316,6 +300,6 @@ export function Landing() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-    </>
+    </JoinProvider>
   );
 }

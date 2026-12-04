@@ -1,16 +1,18 @@
 import Link from "next/link";
-import { isLive, site } from "@/lib/config";
+import { site } from "@/lib/config";
 import { copy } from "@/lib/copy";
 import { inviteAppLink, inviteUtm } from "@/lib/invite";
 import type { InviteInfo } from "@/lib/inviteData";
 import { Logo } from "./Brand";
-import { DownloadButton, StoreButtons } from "./Download";
-import { CheckIcon, PhoneIcon } from "./Icons";
+import { DownloadButton, IphoneWaitlist, PlayBadge } from "./Download";
+import { CheckIcon } from "./Icons";
 import { InviteCode, OpenInApp } from "./InviteActions";
+import { JoinProvider } from "./JoinProvider";
 import { Qr } from "./Qr";
 
 // Stránka pozvánky: jeden cíl, dostat člověka do aplikace. Kdo ji nemá, stáhne si ji,
 // kdo ji má, otevře pozvánku rovnou v ní. Z databáze se ukazuje jen název cesty a kdo zve.
+// iPhone místo stažení dostane waiting list (Vandr v App Storu zatím není).
 export function Invite({ code, info }: { code: string | null; info: InviteInfo | null }) {
   const c = copy.invite;
   const bad = code === null || info?.status === "not_found";
@@ -31,13 +33,13 @@ export function Invite({ code, info }: { code: string | null; info: InviteInfo |
   const live = !bad && !expired;
 
   return (
-    <>
+    <JoinProvider>
       <header className="top">
         <div className="wrap top-in">
           <Link href="/" className="top-logo" aria-label="Vandr">
             <Logo id="cat-top" />
           </Link>
-          <DownloadButton place="top" size="sm" utm={utm} />
+          <DownloadButton place="top" utm={utm} />
         </div>
       </header>
 
@@ -55,20 +57,12 @@ export function Invite({ code, info }: { code: string | null; info: InviteInfo |
             ) : null}
 
             <div className="cta">
-              {isLive ? (
-                <>
-                  <DownloadButton place="invite" utm={utm} />
-                  <StoreButtons place="invite" utm={utm} />
-                </>
-              ) : (
-                <>
-                  <p className="soon">
-                    <PhoneIcon size={20} /> {copy.download.soonTitle}
-                  </p>
-                  <DownloadButton place="invite" utm={utm} />
-                  <p className="cta-note">{copy.download.soonText}</p>
-                </>
-              )}
+              <div className="os-hide-ios">
+                <PlayBadge place="invite" utm={utm} />
+              </div>
+              <div className="os-only-ios" id="iphone">
+                <IphoneWaitlist id="email-invite" primary />
+              </div>
               {live && code ? <OpenInApp href={inviteAppLink(code)} /> : null}
             </div>
           </div>
@@ -85,7 +79,7 @@ export function Invite({ code, info }: { code: string | null; info: InviteInfo |
                 <InviteCode code={code} />
               </div>
               <div className="card qr-card invite-qr">
-                <Qr value={`${site.url}/p/${code}`} label={c.qrAlt} />
+                <Qr value={`${site.shortUrl}/p/${code}`} label={c.qrAlt} />
                 <div>
                   <h2>{c.qrTitle}</h2>
                   <p>{c.qrText}</p>
@@ -95,6 +89,6 @@ export function Invite({ code, info }: { code: string | null; info: InviteInfo |
           ) : null}
         </div>
       </main>
-    </>
+    </JoinProvider>
   );
 }

@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Wanderer } from "@/components/Brand";
+
+// Vlastní titulek, ať chybová stránka v záložce ani v historii nevypadá jako úvod.
+// Stav 404 a značku noindex přidává Next sám.
+export const metadata: Metadata = { title: "Tady nic není · Vandr" };
 
 export default function NotFound() {
   return (

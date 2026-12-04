@@ -2,10 +2,11 @@
 
 import { track } from "@vercel/analytics";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { downloadPath, isLive, site, stores } from "@/lib/config";
+import { downloadPath, iosWaitlist, stores } from "@/lib/config";
 import { copy } from "@/lib/copy";
 import { platformOf, storeUrl, utmFrom, type Platform, type Utm } from "@/lib/download";
-import { DownloadIcon, InstagramIcon } from "./Icons";
+import { DownloadIcon, PhoneIcon } from "./Icons";
+import { WaitlistForm } from "./WaitlistForm";
 
 type Place = "hero" | "top" | "sticky" | "final" | "invite" | "trip";
 
@@ -34,6 +35,50 @@ function report(store: string, place: Place) {
   }
 }
 
+/**
+ * Oficiální odznak Google Play (česká verze z play.google.com/intl/.../badges, beze změn).
+ * Vede na výpis aplikace se zdrojem návštěvy v parametru referrer (Play Install Referrer).
+ * Pravidla Googlu: odznak neměnit, jen škálovat, a vždy vést na Google Play.
+ */
+export function PlayBadge({ place, utm: fixedUtm }: { place: Place; utm?: Utm }) {
+  const visitor = useVisitor();
+  const href = storeUrl("android", stores, fixedUtm ?? visitor.utm) ?? stores.android;
+  return (
+    <a className="play-badge" href={href} onClick={() => report("android", place)} aria-label={copy.download.android}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- malý statický odznak, optimalizace netřeba */}
+      <img src="/badges/google-play-cs.png" width={646} height={250} alt={copy.download.android} />
+    </a>
+  );
+}
+
+/**
+ * Waiting list pro iPhone: jedna věta a formulář. Dokud není Vandr v App Storu.
+ * Musí být uvnitř JoinProvider. id formuláře musí být na stránce jedinečné.
+ */
+export function IphoneWaitlist({ id, primary = false, ask = false }: { id: string; primary?: boolean; ask?: boolean }) {
+  const visitor = useVisitor();
+  if (!iosWaitlist) {
+    // Až bude NEXT_PUBLIC_APP_STORE_URL vyplněná, iPhone dostane místo formuláře odkaz do App Storu.
+    // Pak sem patří oficiální odznak Applu (Download on the App Store) a úprava textů.
+    const href = storeUrl("ios", stores, visitor.utm) ?? stores.ios;
+    return (
+      <a className="btn btn-block" href={href} onClick={() => report("ios", "hero")}>
+        <DownloadIcon size={22} />
+        {copy.download.appStore}
+      </a>
+    );
+  }
+  return (
+    <div className="iphone-wait">
+      <p className="iphone-line">
+        <PhoneIcon size={22} /> {ask ? `${copy.download.iphoneAsk} ${copy.download.iphone}` : copy.download.iphone}
+      </p>
+      <WaitlistForm id={id} primary={primary} />
+      <p className="cta-note">{copy.download.iphoneNote}</p>
+    </div>
+  );
+}
+
 /** Odkaz ke stažení se zdrojem návštěvy. Bez skriptu vede na /stahnout, které rozhodne na serveru. */
 function smartHref(platform: Platform, utm: Utm): string {
   const direct = platform === "other" ? null : storeUrl(platform, stores, utm);
@@ -44,92 +89,30 @@ function smartHref(platform: Platform, utm: Utm): string {
   return qs ? `${downloadPath}?${qs}` : downloadPath;
 }
 
-/** Hlavní tlačítko: na iPhonu vede do App Store, na Androidu na Google Play, jinak na /stahnout. */
-export function DownloadButton({
-  place,
-  size = "lg",
-  id,
-  utm: fixedUtm,
-}: {
-  place: Place;
-  size?: "lg" | "sm";
-  id?: string;
-  /** Pevný zdroj návštěvy (pozvánka) místo toho z adresy. */
-  utm?: Utm;
-}) {
+/**
+ * Malé tlačítko v horní a spodní liště. Android jde rovnou na Google Play, počítač na /stahnout
+ * (stránka s QR kódem), iPhone bez App Storu k formuláři waiting listu.
+ */
+export function DownloadButton({ place, utm: fixedUtm }: { place: Place; utm?: Utm }) {
   const visitor = useVisitor();
-  const platform = visitor.platform;
   const utm = fixedUtm ?? visitor.utm;
-  if (!isLive) {
+  if (visitor.platform === "ios" && iosWaitlist) {
     return (
-      <a
-        id={id}
-        className={`btn${size === "sm" ? " btn-sm" : " btn-block"}`}
-        href={site.instagram}
-        target="_blank"
-        rel="noopener"
-        onClick={() => report("instagram", place)}
-      >
-        <InstagramIcon size={size === "sm" ? 18 : 22} />
-        {size === "sm" ? copy.instagram.cta : `${copy.instagram.cta} ${copy.instagram.handle}`}
+      <a className="btn btn-sm" href="#iphone" onClick={() => report("ios_waitlist", place)}>
+        <PhoneIcon size={18} />
+        {copy.download.topIos}
       </a>
     );
   }
-  const has = platform !== "other" && Boolean(platform === "ios" ? stores.ios : stores.android);
-  const label =
-    size === "sm"
-      ? copy.download.top
-      : has
-        ? platform === "ios"
-          ? copy.download.ios
-          : copy.download.android
-        : copy.download.primary;
   return (
     <a
-      id={id}
-      className={`btn${size === "sm" ? " btn-sm" : " btn-block"}`}
-      href={smartHref(platform, utm)}
-      onClick={() => report(has ? platform : "smart", place)}
+      className="btn btn-sm"
+      href={smartHref(visitor.platform, utm)}
+      onClick={() => report(visitor.platform === "other" ? "smart" : visitor.platform, place)}
     >
-      <DownloadIcon size={size === "sm" ? 18 : 22} />
-      {label}
+      <DownloadIcon size={18} />
+      {copy.download.top}
     </a>
-  );
-}
-
-/** Dvě tlačítka obchodů vedle sebe. Obchod bez odkazu ukazuje "Brzy" a nikam nevede. */
-export function StoreButtons({ place, light = false, utm: fixedUtm }: { place: Place; light?: boolean; utm?: Utm }) {
-  const visitor = useVisitor();
-  const utm = fixedUtm ?? visitor.utm;
-  const items = [
-    { key: "ios" as const, prefix: copy.download.storePrefix, name: copy.download.appStore },
-    { key: "android" as const, prefix: copy.download.storePrefixPlay, name: copy.download.googlePlay },
-  ];
-  return (
-    <ul className={`stores${light ? " stores-light" : ""}`}>
-      {items.map((it) => {
-        const href = storeUrl(it.key, stores, utm);
-        const inner = (
-          <>
-            <span className="store-small">{href ? it.prefix : copy.download.soon}</span>
-            <span className="store-name">{it.name}</span>
-          </>
-        );
-        return (
-          <li key={it.key}>
-            {href ? (
-              <a className="store" href={href} onClick={() => report(it.key, place)}>
-                {inner}
-              </a>
-            ) : (
-              <span className="store store-soon" aria-disabled="true">
-                {inner}
-              </span>
-            )}
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 
@@ -157,12 +140,14 @@ export function StickyCta({ watch, hideAt }: { watch: string; hideAt: string }) 
       b.disconnect();
     };
   }, [watch, hideAt]);
+  // aside s popiskem: lišta leží mimo <main> a čtečky obrazovky by ji jinak braly jako obsah
+  // bez místa na stránce. Vzhled je stejný (styluje se třídou .sticky).
   return (
-    <div className={`sticky${show ? " sticky-on" : ""}`} inert={!show}>
+    <aside className={`sticky${show ? " sticky-on" : ""}`} inert={!show} aria-label={copy.download.primary}>
       <span className="sticky-text">
         <b>Vandr</b> {copy.hero.main} {copy.hero.accent}
       </span>
-      <DownloadButton place="sticky" size="sm" />
-    </div>
+      <DownloadButton place="sticky" />
+    </aside>
   );
 }

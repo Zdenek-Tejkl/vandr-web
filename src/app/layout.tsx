@@ -25,20 +25,21 @@ export const metadata: Metadata = {
   description: copy.description,
   keywords: [
     "vandr",
-    "instagram pro cestovatele",
     "aplikace na cestování",
+    "plánovač cest",
     "cestovní deník",
     "mapa navštívených zemí",
-    "hidden gems",
-    "plánovač cest",
+    "skryté poklady",
+    "vandr android",
   ],
   applicationName: site.name,
-  alternates: { canonical: "/" },
+  // Výchozí náhled odkazu pro stránky bez vlastního (chybová stránka, odhlášení).
+  // Kanonická adresa a og:url tu schválně nejsou: zdědila by je každá stránka a hlásila se
+  // jako kopie úvodu. Nastavuje si je každá stránka sama (pageMetadata v lib/seo.ts).
   openGraph: {
     type: "website",
     locale: "cs_CZ",
     siteName: site.name,
-    url: "/",
     title: copy.title,
     description: copy.description,
   },
@@ -54,9 +55,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// Zařízení do html[data-os] ještě před vykreslením: iPhone dostane waiting list, Android odznak
+// Google Play, počítač oboje a QR kód (třídy os-* v globals.css). Stránka tak zůstane statická
+// a nic neproblikne. iPad se hlásí jako Mac, pozná se podle dotyku. Bez skriptu verze pro počítač.
+const osScript = `try{var u=navigator.userAgent,d=document.documentElement;d.dataset.os=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?"ios":/Android/.test(u)?"android":"other"}catch(e){}`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="cs" className={`${display.variable} ${body.variable}`}>
+    <html lang="cs" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: osScript }} />
+      </head>
       <body>
         {children}
         <Analytics />
