@@ -59,6 +59,22 @@ export const copy = {
     qrAlt: "QR kód s odkazem na pozvánku",
   },
 
+  trip: {
+    metaTitle: "Cesta na Vandru",
+    metaDescription: "Fotky z cesty, které ti někdo blízký poslal přes Vandr.",
+    eyebrow: "Cesta",
+    eyebrowLive: "Právě na cestě",
+    by: "od",
+    photos: "fotek",
+    goneTitle: "Tenhle odkaz už neplatí.",
+    goneText: "Autor ho zrušil nebo cestu skryl. Popros o nový.",
+    badTitle: "Tenhle odkaz nesedí.",
+    badText: "Zkontroluj, jestli je celý.",
+    emptyPhotos: "Fotky zatím nejsou. Zkus to za chvíli.",
+    ctaTitle: "Chceš reagovat a mít to v telefonu?",
+    ctaText: "Ve Vandru uvidíš nové fotky hned, můžeš komentovat a jednou jet taky.",
+  },
+
   facts: [
     { n: "1", label: "skupina od nápadu po report" },
     { n: "70 000+", label: "míst a hidden gems po světě" },

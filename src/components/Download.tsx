@@ -7,7 +7,7 @@ import { copy } from "@/lib/copy";
 import { platformOf, storeUrl, utmFrom, type Platform, type Utm } from "@/lib/download";
 import { DownloadIcon, InstagramIcon } from "./Icons";
 
-type Place = "hero" | "top" | "sticky" | "final" | "invite";
+type Place = "hero" | "top" | "sticky" | "final" | "invite" | "trip";
 
 const noop = () => () => {};
 // Zařízení a adresa se za života stránky nemění, stačí je přečíst jednou po načtení.
