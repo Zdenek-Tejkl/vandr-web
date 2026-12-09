@@ -3,12 +3,12 @@
 export const copy = {
   title: "Vandr · Cestuj s partou. Od plánu po report.",
   description:
-    "Naplánuj cestu s kamarády, najdi skryté poklady od lidí, kterým věříš, a každý večer pošli domů, co jste zažili. Vandr zdarma na Google Play, na iPhone chystáme.",
+    "Naplánuj cestu s partou, najdi hidden gems od lidí, kterým věříš, a pošli blízkým odkaz, kde zrovna jsi. Starší cesty Vandr najde ve fotkách. Zdarma na Google Play, na iPhone chystáme.",
 
   hero: {
     main: "Cestuj s partou.",
     accent: "Od plánu po report.",
-    sub: "Jedna skupina pro celou cestu. Spolu ji naplánujete, najdete skryté poklady od kamarádů a každý večer pošlete domů, co jste zažili.",
+    sub: "Jedna skupina pro celou cestu. Spolu ji naplánujete, najdete hidden gems od kamarádů a blízcí sledují, kde zrovna jste. I bez appky.",
     alt: "Aplikace Vandr: souhrn plánované cesty a skupina cesty s trasou na mapě",
   },
 
@@ -62,7 +62,7 @@ export const copy = {
 
   facts: [
     { n: "1", label: "skupina od nápadu po report" },
-    { n: "70 000+", label: "míst a skrytých pokladů po světě" },
+    { n: "12 000+", label: "hidden gems a tipů na místa" },
     { n: "0", label: "reklam" },
   ],
 
@@ -74,6 +74,8 @@ export const copy = {
       "Každý večer jsme si sedli, vybrali fotky z celého dne a ke každé napsali pár slov. Doma to všichni hltali, ptali se, radili a těšili se na další večer.",
       "Vandr dělá tohle pro každého. A k tomu pomůže cestu naplánovat a po návratu z ní udělá report na profil.",
     ],
+    place: "Kotor, Černá Hora",
+    reacts: "Viděla to celá rodina",
     bubbles: [
       {
         who: "My",
@@ -102,28 +104,30 @@ export const copy = {
           "Hlasování o termínu, dopravě i čemkoli",
           "Návrh rozvrhu po nejkratší trase",
           "Výdaje a vyrovnání v jakékoli měně",
+          "Dobré vědět: víza, měna a počasí pro 80+ zemí",
         ],
       },
       {
         screen: "planovac",
-        alt: "Obrazovka aplikace Vandr: plánovač s cestami a skrytými poklady od přátel na mapě",
-        title: "Skryté poklady od kamarádů.",
+        alt: "Obrazovka aplikace Vandr: plánovač s cestami a hidden gems od přátel na mapě",
+        title: "Hidden gems od kamarádů.",
         text: "Místa, kam tě poslal kamarád, ne cestovka. Od přátel, jejich přátel a veřejná. Co je turistická past, lidé sami vyřadí.",
         points: [
-          "Poklady jako lajky, recenze s fotkou",
+          "Gemy místo lajků, recenze s fotkou",
           "Hlas Turistické vyřadí přeplněná místa",
           "Jedním ťuknutím do plánu cesty",
+          "Z fotky z cesty uděláš hidden gem",
         ],
       },
       {
         screen: "skupina",
         alt: "Obrazovka aplikace Vandr: skupina cesty po Albánii s chatem, fotkami a trasou na mapě",
-        title: "Chat se skupinou. Po návratu report.",
-        text: "Posílej fotky a pár slov partě i rodině. Trasa se kreslí sama. Po návratu cestu dokončíš, Vandr z fotek vybere to nejlepší a report máš na profilu.",
+        title: "Blízcí vidí, kde jsi. Po návratu report.",
+        text: "Pošli mámě odkaz a cestu uvidí v prohlížeči, bez appky a bez registrace. Fotky z cesty se ve skupině sdílí samy, trasa se kreslí sama. Po návratu Vandr vybere to nejlepší a report máš na profilu.",
         points: [
-          "Chat pro partu, rodina vidí jen to, co pošleš všem",
+          "Odkaz pro blízké bez appky, kdykoli ho zrušíš",
           "Fotky v plné kvalitě mezi iPhonem a Androidem",
-          "Report z cesty i obrázek na Instagram",
+          "Report z cesty, story na Instagram i itinerář do PDF",
         ],
       },
     ],
@@ -135,7 +139,7 @@ export const copy = {
     items: [
       {
         title: "Založ skupinu",
-        text: "Pozvi partu i rodinu odkazem, třeba přes WhatsApp.",
+        text: "Pozvi partu odkazem, třeba přes WhatsApp.",
       },
       {
         title: "Naplánujte to",
@@ -143,7 +147,7 @@ export const copy = {
       },
       {
         title: "Vyražte",
-        text: "Každý večer fotky a pár slov. Trasa se kreslí sama.",
+        text: "Fotky se sdílí samy, blízcí sledují odkaz.",
       },
       {
         title: "Report na profil",
@@ -158,11 +162,25 @@ export const copy = {
     text: "Každá cesta se přidá na profil. Země se rozsvítí, přibudou kilometry, odznaky a body.",
     points: [
       "Navštívené země i ty, kde jsi žil(a)",
-      "Starší cesty nahraješ z fotek, místa se doplní sama",
-      "Odznaky a úrovně od Turisty po Světoběžníka",
+      "100 bodů za každou zemi, úrovně od Turisty po Světoběžníka",
+      "Odznaky v pěti stupních, od bronzu po diamant",
+      "Kam jezdí přátelé a jejich přátelé",
       "Profil soukromý, nebo pro všechny. Rozhoduješ ty",
     ],
     alt: "Profil ve Vandru: globus s navštívenými zeměmi, statistiky a odznaky",
+  },
+
+  year: {
+    eyebrow: "Hned po stažení",
+    title: "Tvoje cesty už máš ve fotkách.",
+    text: "Vandr projde fotky v telefonu, najde v nich cesty a udělá z nich reporty. Za minutu máš na globusu všechny země, kde jsi byl(a), a k tomu Můj rok 2026.",
+    points: [
+      "Cesty z fotek, klidně i z dvaceti tisíc",
+      "Reporty hotové, stačí je zveřejnit",
+      "Můj rok 2026: dny na cestách, země a fotky na jedné kartě",
+      "Rovnou na Instagram story",
+    ],
+    alt: "Karta Můj rok 2026 ve Vandru: dny na cestách, globus, země, cesty a fotky",
   },
 
   screens: {
@@ -189,9 +207,9 @@ export const copy = {
       },
       {
         name: "gem",
-        alt: "Obrazovka aplikace Vandr: skrytý poklad Gergeti v Gruzii s fotkou a recenzí",
-        title: "Skrytý poklad",
-        text: "Lajky, recenze a hlas Turistické.",
+        alt: "Obrazovka aplikace Vandr: hidden gem Gergeti v Gruzii s fotkou a recenzí",
+        title: "Hidden gem",
+        text: "Gemy, recenze a hlas Turistické.",
       },
       {
         name: "kontrola",
@@ -224,11 +242,15 @@ export const copy = {
       },
       {
         q: "Musí mít Vandr i rodina, která jen sleduje?",
-        a: "Ano, je zdarma. Pozveš je odkazem a uvidí jen to, co pošleš všem. Plán, hlasování a výdaje zůstanou partě.",
+        a: "Nemusí. Pošleš jim odkaz na cestu a fotky uvidí v prohlížeči. Plán, hlasování a výdaje zůstanou partě. Odkaz můžeš kdykoli zrušit.",
       },
       {
         q: "Kdo uvidí moje fotky z cesty?",
         a: "Jen lidé, které do skupiny přizveš. Report je na profilu, až ho sám zveřejníš. Soukromý profil vidí jen přátelé.",
+      },
+      {
+        q: "Musím to všechno psát ručně?",
+        a: "Ne. Starší cesty Vandr najde ve fotkách v telefonu a reporty z nich připraví sám. Ty je jen zkontroluješ.",
       },
       {
         q: "Musím sdílet polohu?",
@@ -248,7 +270,7 @@ export const copy = {
 
   instagram: {
     title: "Sleduj nás na Instagramu",
-    text: "Ukázky z aplikace, skryté poklady a novinky.",
+    text: "Ukázky z aplikace, hidden gems a novinky.",
     handle: "@vandr.world",
     cta: "Sledovat",
   },

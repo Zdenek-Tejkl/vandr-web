@@ -2023,3 +2023,27 @@ html[data-os="ios"] .os-only-desktop,
 html[data-os="android"] .os-only-desktop {
   display: none !important;
 }
+
+/* ---- Hned po stažení: cesty z fotek a Můj rok (světlá verze bloku s planetou) ---- */
+
+.year {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.year .sub {
+  color: var(--muted);
+}
+
+.story-photo span svg {
+  vertical-align: -2px;
+}
+
+@media (min-width: 1024px) {
+  .year .planet-in {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .year .planet-phone {
+    order: -1;
+  }
+}

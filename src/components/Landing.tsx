@@ -4,7 +4,7 @@ import { copy } from "@/lib/copy";
 import { homeStructuredData } from "@/lib/seo";
 import { Logo } from "./Brand";
 import { DownloadButton, IphoneWaitlist, PlayBadge, StickyCta } from "./Download";
-import { CheckIcon, ChevronIcon } from "./Icons";
+import { CheckIcon, ChevronIcon, PinIcon } from "./Icons";
 import { InstagramFollow } from "./InstagramFollow";
 import { JoinProvider } from "./JoinProvider";
 import { Phone } from "./Phone";
@@ -101,7 +101,9 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
             </div>
             <div className="story-chat" aria-hidden="true">
               <div className="story-photo">
-                <span>📍 Kotor, Černá Hora</span>
+                <span>
+                  <PinIcon size={14} /> {copy.story.place}
+                </span>
               </div>
               {copy.story.bubbles.map((b, i) => (
                 <div
@@ -112,7 +114,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
                   {b.text}
                 </div>
               ))}
-              <div className="story-reacts">❤️ 12 · 😍 7 · 🔥 4</div>
+              <div className="story-reacts">{copy.story.reacts}</div>
             </div>
           </div>
         </section>
@@ -188,6 +190,30 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
               screen="profil"
               alt={copy.planet.alt}
               sizes="(min-width: 1024px) 280px, 64vw"
+              className="planet-phone"
+            />
+          </div>
+        </section>
+
+        {/* 5b. Hned po stažení: cesty z fotek a Můj rok */}
+        <section className="planet year" aria-labelledby="year-title">
+          <div className="wrap planet-in">
+            <div className="planet-copy">
+              <p className="eyebrow">{copy.year.eyebrow}</p>
+              <h2 id="year-title">{copy.year.title}</h2>
+              <p className="sub">{copy.year.text}</p>
+              <ul className="ticks">
+                {copy.year.points.map((p) => (
+                  <li key={p}>
+                    <CheckIcon size={18} /> {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Phone
+              screen="rok"
+              alt={copy.year.alt}
+              sizes="(min-width: 1024px) 300px, 64vw"
               className="planet-phone"
             />
           </div>

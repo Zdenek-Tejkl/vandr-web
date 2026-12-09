@@ -6,6 +6,7 @@ import kontrola from "../../public/screens/kontrola.webp";
 import planovac from "../../public/screens/planovac.webp";
 import profil from "../../public/screens/profil.webp";
 import report from "../../public/screens/report.webp";
+import rok from "../../public/screens/rok.webp";
 import rozvrh from "../../public/screens/rozvrh.webp";
 import skupina from "../../public/screens/skupina.webp";
 import souhrn from "../../public/screens/souhrn.webp";
@@ -25,6 +26,7 @@ const screens: Record<string, StaticImageData> = {
   planovac,
   profil,
   report,
+  rok,
   rozvrh,
   skupina,
   souhrn,
