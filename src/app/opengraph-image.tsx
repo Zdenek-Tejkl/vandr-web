@@ -10,6 +10,6 @@ export default async function OpengraphImage() {
   return ogImage({
     main: copy.hero.main,
     accent: copy.hero.accent,
-    line: "Skupina pro každou cestu, report na profil a skryté poklady od kamarádů. Stáhni si Vandr na Google Play.",
+    line: "Skupina pro každou cestu, hidden gems od kamarádů a report na profil. Stáhni si Vandr na Google Play.",
   });
 }

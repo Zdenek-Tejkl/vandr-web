@@ -58,7 +58,7 @@ export function pageMetadata({ title, description, path, index = true, sharePath
 }
 
 // Obrazovky aplikace pro strukturovaná data (stejné soubory jako na stránce).
-const appScreens = ["souhrn", "planovac", "skupina", "profil", "hlasovani", "rozvrh", "vydaje", "gem", "report"];
+const appScreens = ["souhrn", "planovac", "skupina", "profil", "rok", "hlasovani", "rozvrh", "vydaje", "gem", "report"];
 
 /**
  * Strukturovaná data úvodní stránky (schema.org, JSON-LD), jeden propojený graf:
