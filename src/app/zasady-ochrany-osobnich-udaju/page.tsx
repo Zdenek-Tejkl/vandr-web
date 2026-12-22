@@ -170,6 +170,29 @@ export default function PrivacyPage() {
             aplikace v telefonu najde sama, i na pozadí.
           </li>
           <li>
+            <b>Kontakty</b>: jen když k nim povolíš přístup. Dokud ho nezrušíš v
+            nastavení telefonu, aplikace je pak prochází i sama, aby ti ukázala
+            lidi, které možná znáš. Telefon z e-mailů a čísel v kontaktech spočítá otisky
+            a k nám pošle jen je, ne jména, čísla ani e-maily. Porovnáme je s
+            účty na Vandru, ukážeme ti shody a otisky neukládáme. Stejně tě
+            může najít ten, kdo má v kontaktech tvůj e-mail k účtu.
+          </li>
+          <li>
+            <b>Telefonní číslo</b>: nepovinné. Když ho vyplníš, uložíme ho, aby
+            tě podle něj našli přátelé. Ostatním ho neukážeme a můžeš ho kdykoli
+            smazat.
+          </li>
+          <li>
+            <b>Dokumenty na cesty</b>: letenky, doklady, pojištění a další
+            soubory, které si nahraješ do trezoru, s názvem a platností. Jsou v
+            soukromém úložišti bez veřejného odkazu a aplikace je ukáže po
+            odemčení telefonu (když telefon zámek nemá, i bez něj). Vidíš je jen
+            ty. Když u cesty zapneš Pro nouzi, uvidí je i ti, kdo s tebou jedou.
+            Na začátku jsou vybrané všechny a můžeš je odškrtnout. Sdílení
+            skončí, když ho vypneš nebo přestaneš na cestu jet. Fotky dokumentů
+            ukládáme bez údajů o místě pořízení, PDF beze změny.
+          </li>
+          <li>
             <b>Technické údaje</b>: přihlašovací údaje relace a záznamy serveru
             (čas a adresa požadavku), kvůli bezpečnosti. Aplikace neobsahuje
             reklamy ani reklamní a sledovací nástroje.
@@ -192,9 +215,12 @@ export default function PrivacyPage() {
         <h2>Proč a jak dlouho</h2>
         <p>
           Údaje zpracováváme, abychom ti mohli poskytovat aplikaci (plnění
-          smlouvy, tedy podmínek používání). Polohu a přístup k fotkám jen s
-          tvým souhlasem v telefonu, který můžeš kdykoli vzít zpět. Údaje
-          držíme, dokud máš účet. Originály fotek nejvýš po dobu uvedenou výše,
+          smlouvy, tedy podmínek používání). Polohu a přístup k fotkám a
+          kontaktům jen s tvým souhlasem v telefonu, který můžeš kdykoli vzít
+          zpět. Údaje držíme, dokud máš účet. Dokument z trezoru smažeš kdykoli.
+          Když u něj máš zapnuté mazání (u letenek a jízdenek s datem platnosti
+          je zapnuté od začátku), 7 dní po konci platnosti ho už nikdo neuvidí a
+          soubor se smaže, až trezor příště otevřeš. Originály fotek nejvýš po dobu uvedenou výše,
           záznamy serveru nejvýš 90 dní.
         </p>
 
