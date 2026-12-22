@@ -1648,6 +1648,99 @@ a.store:hover {
   }
 }
 
+/* Cesta pro blízké bez appky (/c/<kód>) */
+.shared {
+  padding: 28px 0 56px;
+}
+
+.shared-title {
+  font-size: clamp(32px, 8vw, 52px);
+  overflow-wrap: anywhere;
+}
+
+.shared-meta {
+  margin-top: 8px;
+  color: var(--paper-dim);
+}
+
+.shared-meta strong {
+  color: var(--paper);
+}
+
+.shared-countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shared-countries li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--land);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.shared-note {
+  margin-top: 16px;
+  max-width: 640px;
+  white-space: pre-line;
+}
+
+.shared-grid {
+  margin-top: 24px;
+  columns: 2;
+  column-gap: 8px;
+}
+
+.shared-photo {
+  display: block;
+  margin-bottom: 8px;
+  break-inside: avoid;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--land);
+}
+
+.shared-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shared-cta {
+  margin-top: 32px;
+  padding: 20px;
+  color: var(--ink);
+}
+
+.shared-cta h2 {
+  font-size: 22px;
+}
+
+.shared-cta p {
+  margin: 8px 0 16px;
+  color: var(--muted);
+}
+
+@media (min-width: 720px) {
+  .shared-grid {
+    columns: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .shared {
+    padding: 56px 0 80px;
+  }
+
+  .shared-grid {
+    columns: 4;
+  }
+}
 /* Administrace (/admin) */
 .admin-wide { max-width: 1100px; }
 .admin-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }

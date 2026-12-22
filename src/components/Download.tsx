@@ -8,7 +8,7 @@ import { platformOf, storeUrl, utmFrom, type Platform, type Utm } from "@/lib/do
 import { DownloadIcon, PhoneIcon } from "./Icons";
 import { WaitlistForm } from "./WaitlistForm";
 
-type Place = "hero" | "top" | "sticky" | "final" | "invite";
+type Place = "hero" | "top" | "sticky" | "final" | "invite" | "trip";
 
 const noop = () => () => {};
 // Zařízení a adresa se za života stránky nemění, stačí je přečíst jednou po načtení.
