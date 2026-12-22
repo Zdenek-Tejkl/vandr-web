@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <Logo id="cat-doc" />
         </Link>
         <h1>Zásady ochrany osobních údajů</h1>
-        <p className="doc-meta">Platné od 24. 11. 2026</p>
+        <p className="doc-meta">Platné od 22. 12. 2026</p>
 
         <h2>Kdo tvoje údaje zpracovává</h2>
         <p>
@@ -121,8 +121,8 @@ export default function PrivacyPage() {
 
         <h2>Aplikace Vandr</h2>
         <p>
-          V aplikaci zpracováváme jen to, co do ní vložíš, a jen kvůli tomu, aby
-          fungovala.
+          V aplikaci zpracováváme jen to, co do ní vložíš nebo k čemu jí dáš
+          přístup, a jen kvůli tomu, aby fungovala.
         </p>
         <ul>
           <li>
@@ -143,13 +143,55 @@ export default function PrivacyPage() {
             Soukromí.
           </li>
           <li>
+            <b>Hledání cest ve fotkách</b>: jen když ho spustíš a povolíš přístup
+            k fotkám. Aplikace pak projde celou galerii, nebo jen alba, která
+            necháš zaškrtnutá. U fotek čte datum, místo pořízení a název
+            souboru, a to jen v telefonu. K nám se nahraje až to, co potvrdíš:
+            země, města, cesty a ke každé uložené cestě nejvýš 9 zmenšených
+            fotek, které aplikace vybere, s datem a místem v přesnosti, kterou
+            máš nastavenou. Další fotky se nahrají, jen když je přidáš.
+          </li>
+          <li>
+            <b>Fotky z běžící cesty</b>: když jedeš na cestu ve skupině a
+            aplikace má přístup k fotkám, hledá při otevření v galerii fotky
+            vyfocené od začátku cesty (nejvýš 30 dní zpátky). Zmenšené je sama
+            pošle do skupiny, nejdřív 3 hodiny po vyfocení, pokud čekání
+            nepřeskočíš. S fotkou se pošle i datum pořízení a místo v přesnosti,
+            kterou máš nastavenou. Uvidí je všichni ve skupině, i ti, kdo cestu jen
+            sledují. Tohle sdílení je od začátku zapnuté. Jednotlivé fotky
+            můžeš odškrtnout, nebo ho u cesty celé vypnout v sekci Fotky.
+          </li>
+          <li>
             <b>Fotky v plné kvalitě</b>: do skupiny se posílá zmenšená fotka.
             Originál zůstává v tvém telefonu. Do našeho úložiště se nahraje jen
             dočasně (14 dní po odeslání, nebo 3 dny po žádosti někoho z party) a
             pak se smaže. Originál může obsahovat datum a místo pořízení, proto
             ho vidí jen ti, kdo s tebou jedou. Sdílení originálů jde vypnout v
-            Soukromí. Aplikace čte jen fotky, které vybereš, a originály fotek,
-            které jsi do skupiny poslal(a).
+            Soukromí. Originály fotek, které jsi do skupiny poslal(a), si
+            aplikace v telefonu najde sama, i na pozadí.
+          </li>
+          <li>
+            <b>Kontakty</b>: jen když k nim povolíš přístup. Dokud ho nezrušíš v
+            nastavení telefonu, aplikace je pak prochází i sama, aby ti ukázala
+            lidi, které možná znáš. Telefon z e-mailů a čísel v kontaktech spočítá otisky
+            a k nám pošle jen je, ne jména, čísla ani e-maily. Porovnáme je s
+            účty na Vandru, ukážeme ti shody a otisky neukládáme. Stejně tě
+            může najít ten, kdo má v kontaktech tvůj e-mail k účtu.
+          </li>
+          <li>
+            <b>Telefonní číslo</b>: nepovinné. Když ho vyplníš, uložíme ho, aby
+            tě podle něj našli přátelé. Ostatním ho neukážeme a můžeš ho kdykoli
+            smazat.
+          </li>
+          <li>
+            <b>Dokumenty na cesty</b>: letenky, doklady, pojištění a další
+            soubory, které si nahraješ do trezoru, s názvem a platností. Jsou v
+            soukromém úložišti bez veřejného odkazu a aplikace je ukáže po
+            odemčení telefonu (když telefon zámek nemá, i bez něj). Vidíš je jen
+            ty. Když u cesty zapneš Pro nouzi, uvidí je i ti, kdo s tebou jedou.
+            Na začátku jsou vybrané všechny a můžeš je odškrtnout. Sdílení
+            skončí, když ho vypneš nebo přestaneš na cestu jet. Fotky dokumentů
+            ukládáme bez údajů o místě pořízení, PDF beze změny.
           </li>
           <li>
             <b>Technické údaje</b>: přihlašovací údaje relace a záznamy serveru
@@ -174,9 +216,12 @@ export default function PrivacyPage() {
         <h2>Proč a jak dlouho</h2>
         <p>
           Údaje zpracováváme, abychom ti mohli poskytovat aplikaci (plnění
-          smlouvy, tedy podmínek používání). Polohu a přístup k fotkám jen s
-          tvým souhlasem v telefonu, který můžeš kdykoli vzít zpět. Údaje
-          držíme, dokud máš účet. Originály fotek nejvýš po dobu uvedenou výše,
+          smlouvy, tedy podmínek používání). Polohu a přístup k fotkám a
+          kontaktům jen s tvým souhlasem v telefonu, který můžeš kdykoli vzít
+          zpět. Údaje držíme, dokud máš účet. Dokument z trezoru smažeš kdykoli.
+          Když u něj máš zapnuté mazání (u letenek a jízdenek s datem platnosti
+          je zapnuté od začátku), 7 dní po konci platnosti ho už nikdo neuvidí a
+          soubor se smaže, až trezor příště otevřeš. Originály fotek nejvýš po dobu uvedenou výše,
           záznamy serveru nejvýš 90 dní.
         </p>
 
