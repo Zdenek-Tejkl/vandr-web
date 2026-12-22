@@ -156,7 +156,8 @@ export default function PrivacyPage() {
             aplikace má přístup k fotkám, hledá při otevření v galerii fotky
             vyfocené od začátku cesty (nejvýš 30 dní zpátky). Zmenšené je sama
             pošle do skupiny, nejdřív 3 hodiny po vyfocení, pokud čekání
-            nepřeskočíš. Uvidí je všichni ve skupině, i ti, kdo cestu jen
+            nepřeskočíš. S fotkou se pošle i datum pořízení a místo v přesnosti,
+            kterou máš nastavenou. Uvidí je všichni ve skupině, i ti, kdo cestu jen
             sledují. Tohle sdílení je od začátku zapnuté. Jednotlivé fotky
             můžeš odškrtnout, nebo ho u cesty celé vypnout v sekci Fotky.
           </li>
