@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- fotky jsou z úložiště Vandru v různých rozměrech, next/image by potřeboval povolit doménu */
 import Link from "next/link";
 import { copy } from "@/lib/copy";
+import { photoCount } from "@/lib/tripShare";
 import type { SharedTrip } from "@/lib/tripShareData";
 import { Logo } from "./Brand";
 import { DownloadButton, IphoneWaitlist, PlayBadge } from "./Download";
@@ -29,6 +30,8 @@ export function SharedTripPage({ trip, ok }: { trip: SharedTrip | null; ok: bool
   const bad = !ok || trip?.status === "not_found";
   const gone = !bad && trip?.status === "gone";
   const show = !bad && !gone && trip?.status === "ok" ? trip : null;
+  // Databáze neodpověděla: neříkat mámě, že má špatný odkaz.
+  const failed = !bad && trip === null;
   const dates = show ? dateRange(show.startDate, show.endDate) : null;
 
   return (
@@ -58,7 +61,7 @@ export function SharedTripPage({ trip, ok }: { trip: SharedTrip | null; ok: bool
                 {show.photos.length ? (
                   <span>
                     {" "}
-                    · {show.photos.length} {c.photos}
+                    · {photoCount(show.photos.length)}
                   </span>
                 ) : null}
               </p>
@@ -103,8 +106,8 @@ export function SharedTripPage({ trip, ok }: { trip: SharedTrip | null; ok: bool
             </>
           ) : (
             <>
-              <h1 className="shared-title">{gone ? c.goneTitle : c.badTitle}</h1>
-              <p className="sub">{gone ? c.goneText : c.badText}</p>
+              <h1 className="shared-title">{failed ? c.errorTitle : gone ? c.goneTitle : c.badTitle}</h1>
+              <p className="sub">{failed ? c.errorText : gone ? c.goneText : c.badText}</p>
               <div className="cta">
                 <DownloadButton place="trip" utm={utm} />
               </div>

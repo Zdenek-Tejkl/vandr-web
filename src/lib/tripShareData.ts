@@ -1,5 +1,6 @@
 import "server-only";
 import { createClient } from "@supabase/supabase-js";
+import { photoUrl } from "./tripShare";
 
 /** Co o sdílené cestě smí vědět web: název, termín, země, jméno autora a vybrané fotky (bez polohy). */
 export type SharedPhoto = { src: string; width: number | null; height: number | null; takenAt: string | null };
@@ -19,19 +20,6 @@ export type SharedTrip = {
 
 const text = (v: unknown, max: number) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
 const num = (v: unknown) => (typeof v === "number" && v > 0 ? Math.floor(v) : null);
-
-/** Kód odkazu v jednotném tvaru (malá písmena, bez pomlček). null = tohle kód není. */
-export function normalizeShareCode(raw: string): string | null {
-  const c = raw.toLowerCase().replace(/[^a-z0-9]/g, "");
-  return /^[abcdefghjkmnpqrstvwxyz23456789]{10}$/.test(c) ? c : null;
-}
-
-/** Veřejná adresa fotky v bucketu vandr-post-media (náhled, ne originál). Cizí https adresa projde beze změny. */
-export function photoUrl(base: string, path: string): string | null {
-  if (/^https:\/\//.test(path)) return path;
-  if (!/^[A-Za-z0-9/_.-]+$/.test(path) || path.includes("..")) return null;
-  return `${base.replace(/\/$/, "")}/storage/v1/object/public/vandr-post-media/${path}`;
-}
 
 /**
  * Sdílená cesta z databáze (Supabase, schéma "vandr", funkce get_trip_share_public).

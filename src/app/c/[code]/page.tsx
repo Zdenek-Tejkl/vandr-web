@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { SharedTripPage } from "@/components/SharedTrip";
 import { copy } from "@/lib/copy";
-import { normalizeShareCode, sharedTrip } from "@/lib/tripShareData";
+import { shareCodeFromPath } from "@/lib/tripShare";
+import { sharedTrip } from "@/lib/tripShareData";
 
 type Props = { params: Promise<{ code: string }> };
 
@@ -18,7 +19,7 @@ export const dynamic = "force-dynamic";
 
 export default async function TripSharePage({ params }: Props) {
   const { code: raw } = await params;
-  const code = normalizeShareCode(decodeURIComponent(raw));
+  const code = shareCodeFromPath(raw);
   const trip = code ? await sharedTrip(code) : null;
   return <SharedTripPage trip={trip} ok={code !== null} />;
 }
