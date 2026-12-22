@@ -153,13 +153,15 @@ export default function PrivacyPage() {
           </li>
           <li>
             <b>Fotky z běžící cesty</b>: když jedeš na cestu ve skupině a
-            aplikace má přístup k fotkám, hledá při otevření v galerii fotky
-            vyfocené od začátku cesty (nejvýš 30 dní zpátky). Zmenšené je sama
-            pošle do skupiny, nejdřív 3 hodiny po vyfocení, pokud čekání
-            nepřeskočíš. S fotkou se pošle i datum pořízení a místo v přesnosti,
-            kterou máš nastavenou. Uvidí je všichni ve skupině, i ti, kdo cestu jen
-            sledují. Tohle sdílení je od začátku zapnuté. Jednotlivé fotky
-            můžeš odškrtnout, nebo ho u cesty celé vypnout v sekci Fotky.
+            aplikace má přístup k fotkám, jednou se tě zeptá, jestli má fotky z
+            cest posílat do skupiny sama. Bez tvého souhlasu to nedělá. Když
+            souhlasíš, hledá při otevření v galerii fotky vyfocené od začátku
+            cesty (nejvýš 30 dní zpátky) a zmenšené je pošle do skupiny,
+            nejdřív 3 hodiny po vyfocení, pokud čekání nepřeskočíš. S fotkou se
+            pošle i datum pořízení a místo v přesnosti, kterou máš nastavenou.
+            Uvidí je všichni ve skupině, i ti, kdo cestu jen sledují. Jednotlivé
+            fotky můžeš odškrtnout a posílání u každé cesty zapnout nebo vypnout
+            v sekci Fotky.
           </li>
           <li>
             <b>Fotky v plné kvalitě</b>: do skupiny se posílá zmenšená fotka.
