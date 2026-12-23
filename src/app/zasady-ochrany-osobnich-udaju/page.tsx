@@ -196,6 +196,15 @@ export default function PrivacyPage() {
             ukládáme bez údajů o místě pořízení, PDF beze změny.
           </li>
           <li>
+            <b>Hlášení chyb</b>: když aplikace spadne nebo se něco nepovede,
+            pošle nám sama druh chyby, její krátký popis, na jaké obrazovce se
+            stala, verzi aplikace a systému a čas. Uložíme to k tvému účtu,
+            abychom chybu našli a opravili. Obsah, který do Vandru dáváš, se
+            neposílá a z popisu aplikace předem odstraní e-maily, odkazy a
+            dlouhá čísla. Hlášení starší než 90 dní mažeme. Když smažeš účet,
+            zůstanou do té doby bez vazby na tebe.
+          </li>
+          <li>
             <b>Technické údaje</b>: přihlašovací údaje relace a záznamy serveru
             (čas a adresa požadavku), kvůli bezpečnosti. Aplikace neobsahuje
             reklamy ani reklamní a sledovací nástroje.
