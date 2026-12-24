@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <Logo id="cat-doc" />
         </Link>
         <h1>Zásady ochrany osobních údajů</h1>
-        <p className="doc-meta">Platné od 22. 12. 2026</p>
+        <p className="doc-meta">Platné od 24. 12. 2026</p>
 
         <h2>Kdo tvoje údaje zpracovává</h2>
         <p>
@@ -194,6 +194,15 @@ export default function PrivacyPage() {
             Na začátku jsou vybrané všechny a můžeš je odškrtnout. Sdílení
             skončí, když ho vypneš nebo přestaneš na cestu jet. Fotky dokumentů
             ukládáme bez údajů o místě pořízení, PDF beze změny.
+          </li>
+          <li>
+            <b>Hlášení chyb</b>: když aplikace spadne nebo se něco nepovede,
+            pošle nám sama druh chyby, její krátký popis, na jaké obrazovce se
+            stala, verzi aplikace a systému a čas. Uložíme to k tvému účtu,
+            abychom chybu našli a opravili. Obsah, který do Vandru dáváš, se
+            neposílá a z popisu aplikace předem odstraní e-maily, odkazy a
+            dlouhá čísla. Hlášení starší než 90 dní mažeme. Když smažeš účet,
+            zůstanou do té doby bez vazby na tebe.
           </li>
           <li>
             <b>Technické údaje</b>: přihlašovací údaje relace a záznamy serveru
