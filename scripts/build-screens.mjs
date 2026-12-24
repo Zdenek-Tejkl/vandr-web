@@ -29,6 +29,7 @@ const SCREENS = [
   { name: "plan", path: "/plan/plan-gruzie" },
   { name: "gem", path: "/post/p-02" },
   { name: "profil", path: "/profile", wait: 5000 },
+  { name: "rok", path: "/year", wait: 5000 },
   // Skupina cesty ve fázi plánování (demo-planning-trip).
   { name: "hlasovani", path: "/live/demo-planning-trip?tab=chat" },
   { name: "souhrn", path: "/live/demo-planning-trip?tab=plan" },
@@ -61,7 +62,10 @@ const page = await ctx.newPage();
 // Demo režim: přihlášení jakýmkoli e-mailem.
 await page.goto(APP_URL + "/");
 await page.waitForTimeout(2500);
-await page.getByText("Už mám účet").first().click();
+// Od 1.4.0: úvod (Začít), přihlášení kódem, heslo jako tichá volba.
+await page.getByText("Začít").first().click();
+await page.waitForTimeout(1200);
+await page.getByText("Přihlásit se heslem").first().click();
 await page.waitForTimeout(800);
 await page.locator("input").nth(0).fill("eliska@example.com");
 await page.locator("input").nth(1).fill("heslo12345");
@@ -73,6 +77,12 @@ await mkdir("src/assets/screens", { recursive: true });
 for (const s of SCREENS) {
   if (s.path !== "/") await page.goto(APP_URL + s.path);
   await page.waitForTimeout(s.wait ?? 4000);
+  // Úvodní nápovědy (V Chatech se domlouváš...) by zakryly obrazovku.
+  const skip = page.getByText("Přeskočit", { exact: true }).locator("visible=true").first();
+  if (await skip.count()) {
+    await skip.click();
+    await page.waitForTimeout(1200);
+  }
   if (s.action) {
     await s.action(page);
     await page.waitForTimeout(2000);
