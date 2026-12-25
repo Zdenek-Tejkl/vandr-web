@@ -5,6 +5,7 @@ import { home } from "@/content/home";
 import { iosWaitlist } from "@/lib/config";
 import { copy } from "@/lib/copy";
 import { homeStructuredData } from "@/lib/seo";
+import { cz } from "@/lib/typo";
 import { IphoneWaitlist, PlayBadge } from "./Download";
 import { ChevronIcon } from "./Icons";
 import { Contours, FinalCta } from "./FinalCta";
@@ -21,6 +22,18 @@ const sentences = (s: string) => s.split(/(?<=[.!?])\s+/);
 
 type Part = (typeof home.parts)[number];
 
+// Každá přímá řeč na vlastní řádek, aby úvodní uvozovka mohla viset vlevo.
+function quoted(s: string) {
+  if (!s.includes("„")) return cz(s);
+  return cz(s)
+    .split(/(?=„)/)
+    .map((line) => (
+      <span key={line} className={line.startsWith("„") ? "quote-line quote-hang" : "quote-line"}>
+        {line.trimEnd()}{" "}
+      </span>
+    ));
+}
+
 // Kapitoly jedné části cesty. Na počítači vedle nich stojí jeden telefon, na mobilu má každá svůj.
 function Chapters({ parts, id }: { parts: Part[]; id?: string }) {
   const screens = parts.flatMap((p) => p.chapters.map(({ id, screen, alt }) => ({ id, screen, alt })));
@@ -33,9 +46,9 @@ function Chapters({ parts, id }: { parts: Part[]; id?: string }) {
               <Signpost title={part.sign} note={part.note} as="h2" />
               {part.chapters.map((c) => (
                 <article key={c.id} id={c.id} className="chapter">
-                  <p className="chapter-before">{c.before}</p>
-                  <h3 className="h-md">{c.title}</h3>
-                  <p className="lead">{c.text}</p>
+                  <p className="chapter-before">{quoted(c.before)}</p>
+                  <h3 className="h-md">{cz(c.title)}</h3>
+                  <p className="lead">{cz(c.text)}</p>
                   <Link href={c.link.href} className="more-link" prefetch={false}>
                     {c.link.label}
                   </Link>
@@ -77,7 +90,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
               <h1 className="h-xl">
                 <span>{copy.hero.main}</span> <span>{copy.hero.accent}</span>
               </h1>
-              <p className="lead">{hero.sub}</p>
+              <p className="lead">{cz(hero.sub)}</p>
               <div className="cta" id="hero-cta">
                 <div className="os-hide-ios">
                   <PlayBadge place="hero" />
@@ -112,7 +125,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
                   <span key={s}>{s} </span>
                 ))}
               </h2>
-              <p className="lead">{chaos.text}</p>
+              <p className="lead">{cz(chaos.text)}</p>
             </div>
             <figure className="group-chat">
               <figcaption>{chaos.chatName}</figcaption>
@@ -143,7 +156,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
                   <span key={s}>{s} </span>
                 ))}
               </h2>
-              <p className="lead">{vault.text}</p>
+              <p className="lead">{cz(vault.text)}</p>
               <ul>
                 {vault.points.map((p) => (
                   <li key={p}>{p}</li>
@@ -165,7 +178,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
               <h2 id="planet-title" className="h-lg">
                 {planet.title}
               </h2>
-              <p className="lead">{planet.text}</p>
+              <p className="lead">{cz(planet.text)}</p>
             </div>
             <PlanetPicker size="full" />
           </div>
@@ -176,7 +189,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
             <h2 id="flex-title" className="h-lg">
               {flex.title}
             </h2>
-            <p className="lead">{flex.text}</p>
+            <p className="lead">{cz(flex.text)}</p>
           </div>
           {/* tabIndex: na mobilu se pás posouvá do stran i klávesnicí */}
           <ul className="fan" tabIndex={0} aria-labelledby="flex-title">
@@ -212,7 +225,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
               </h2>
               {story.paragraphs.map((t) => (
                 <p key={t} className="lead">
-                  {t}
+                  {cz(t)}
                 </p>
               ))}
             </div>
@@ -253,7 +266,7 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
                   <summary>
                     {f.q} <ChevronIcon size={26} />
                   </summary>
-                  <p>{f.a}</p>
+                  <p>{cz(f.a)}</p>
                 </details>
               ))}
             </div>
