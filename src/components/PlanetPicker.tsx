@@ -218,6 +218,7 @@ function Globe({ selected, onToggle, start }: { selected: Set<string>; onToggle:
     let size = 0;
     let dpr = 1;
     let frame = 0;
+    let wake: ReturnType<typeof setTimeout> | undefined;
     let last = 0;
     let seen = false;
     let dead = false;
@@ -290,8 +291,18 @@ function Globe({ selected, onToggle, start }: { selected: Set<string>; onToggle:
       }
       draw();
       dirty = false;
-      if (seen && !dead && (target || coast || !still.matches)) frame = requestAnimationFrame(tick);
-      else last = 0;
+      if (dead || !seen) {
+        last = 0;
+        return;
+      }
+      if (target || coast || spin) {
+        frame = requestAnimationFrame(tick);
+        return;
+      }
+      // Planeta stojí: nekreslit pořád dokola stejný obrázek, jen se probudit, až se má zase otáčet.
+      last = 0;
+      clearTimeout(wake);
+      if (!still.matches && !press && !hover) wake = setTimeout(redraw, Math.max(0, idleUntil - performance.now()) + 20);
     }
 
     function redraw() {
@@ -431,6 +442,7 @@ function Globe({ selected, onToggle, start }: { selected: Set<string>; onToggle:
 
     return () => {
       dead = true;
+      clearTimeout(wake);
       cancelAnimationFrame(frame);
       resize.disconnect();
       sight.disconnect();
