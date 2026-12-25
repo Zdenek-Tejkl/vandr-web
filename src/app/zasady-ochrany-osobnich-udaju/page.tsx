@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <Logo id="cat-doc" />
         </Link>
         <h1>Zásady ochrany osobních údajů</h1>
-        <p className="doc-meta">Platné od 24. 12. 2026</p>
+        <p className="doc-meta">Platné od 25. 12. 2026</p>
 
         <h2>Kdo tvoje údaje zpracovává</h2>
         <p>
