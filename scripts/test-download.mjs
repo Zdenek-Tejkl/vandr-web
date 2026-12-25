@@ -22,7 +22,7 @@ test("zařízení se pozná i v prohlížeči Instagramu", () => {
 test("iPhone jde do App Store, Android na Google Play, počítač na stránku s QR kódem", () => {
   assert.ok(downloadTarget(IPHONE, stores).startsWith("https://apps.apple.com/"));
   assert.ok(downloadTarget(INSTAGRAM_ANDROID, stores).startsWith("https://play.google.com/"));
-  assert.equal(downloadTarget(DESKTOP, stores), "/#stahnout");
+  assert.ok(downloadTarget(DESKTOP, stores).startsWith("https://play.google.com/"));
 });
 
 test("bez odkazu na obchod se nikam mimo web neposílá", () => {

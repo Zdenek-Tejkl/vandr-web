@@ -3,7 +3,7 @@ import { stores } from "@/lib/config";
 import { downloadTarget, utmFrom } from "@/lib/download";
 
 // vandr.world/stahnout: jeden odkaz do bia, QR kódu a reklam.
-// iPhone jde do App Store, Android na Google Play, počítač na stránku s QR kódem.
+// iPhone jde do App Store, Android na Google Play, počítač také. Když obchod chybí, zůstane na stránce.
 // Zdroj návštěvy (utm_*) se předá obchodu.
 export function GET(request: NextRequest) {
   const target = downloadTarget(request.headers.get("user-agent"), stores, utmFrom(request.nextUrl.searchParams));

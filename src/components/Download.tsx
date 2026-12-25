@@ -81,7 +81,7 @@ export function IphoneWaitlist({ id, primary = false, ask = false }: { id: strin
 
 /** Odkaz ke stažení se zdrojem návštěvy. Bez skriptu vede na /stahnout, které rozhodne na serveru. */
 function smartHref(platform: Platform, utm: Utm): string {
-  const direct = platform === "other" ? null : storeUrl(platform, stores, utm);
+  const direct = storeUrl(platform === "other" ? "android" : platform, stores, utm);
   if (direct) return direct;
   const q = new URLSearchParams();
   for (const [k, val] of Object.entries(utm)) if (val) q.set(`utm_${k}`, val);
