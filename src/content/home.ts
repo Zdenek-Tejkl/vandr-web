@@ -174,6 +174,10 @@ export const home = {
   faq: {
     title: "Na co se lidi ptají",
     items: [
+      {
+        q: "Co je Vandr?",
+        a: "Česká aplikace na cestování s partou. Naplánujete v ní cestu, rozdělíte výdaje, máte po ruce doklady i fotky a po návratu se z cesty složí report.",
+      },
       { q: "Kolik Vandr stojí?", a: "Nic. Stažení i používání je zdarma a bez reklam." },
       {
         q: "Musí mít Vandr celá parta?",

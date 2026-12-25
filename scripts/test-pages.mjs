@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
+import { countryTo } from "../src/content/country-to.ts";
 import { features } from "../src/content/features.ts";
 import {
   bestMonths,
@@ -53,6 +54,18 @@ test("titulky a popisy mají rozumnou délku", () => {
     assert.ok(p.title.length <= 65, `${p.title}: ${p.title.length}`);
     assert.ok(p.description.length >= 70 && p.description.length <= 165, `${p.title}: popis ${p.description.length}`);
   }
+});
+
+test("krátká odpověď: otázka a nejvýš 170 znaků", () => {
+  for (const f of features) {
+    assert.ok(f.answer.q.endsWith("?"), f.slug);
+    assert.ok(f.answer.a.length >= 80 && f.answer.a.length <= 170, `${f.slug}: ${f.answer.a.length}`);
+  }
+});
+
+test("každá země má tvar s předložkou", () => {
+  assert.deepEqual(Object.keys(countryTo).sort(), guides.map((g) => g.slug).sort());
+  for (const [slug, to] of Object.entries(countryTo)) assert.match(to, /^(do|na) \p{Lu}/u, slug);
 });
 
 test("obrazovky existují", () => {
