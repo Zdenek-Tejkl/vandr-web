@@ -196,6 +196,15 @@ export default function PrivacyPage() {
             ukládáme bez údajů o místě pořízení, PDF beze změny.
           </li>
           <li>
+            <b>Srdíčka a výběr fotek</b>: aby aplikace vybírala do reportů lepší
+            fotky, učí se z toho, co v jejím návrhu změníš, a ze srdíček u
+            reportů. Fotky přitom hodnotí jen v telefonu. Na server jdou jen
+            čísla, třeba jak moc máš rád barevné fotky nebo moře a kolik jich v
+            reportu je. Z čísel všech lidí počítáme společný průměr a tvoje
+            vlastní čísla nikomu neukazujeme. Srdíčko u reportu uvidí ti, kdo
+            report můžou otevřít. Všechno zmizí se smazáním účtu.
+          </li>
+          <li>
             <b>Hlášení chyb</b>: když aplikace spadne nebo se něco nepovede,
             pošle nám sama druh chyby, její krátký popis, na jaké obrazovce se
             stala, verzi aplikace a systému a čas. Uložíme to k tvému účtu,
