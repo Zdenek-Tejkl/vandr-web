@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <Logo id="cat-doc" />
         </Link>
         <h1>Zásady ochrany osobních údajů</h1>
-        <p className="doc-meta">Platné od 24. 12. 2026</p>
+        <p className="doc-meta">Platné od 25. 12. 2026</p>
 
         <h2>Kdo tvoje údaje zpracovává</h2>
         <p>
@@ -194,6 +194,14 @@ export default function PrivacyPage() {
             Na začátku jsou vybrané všechny a můžeš je odškrtnout. Sdílení
             skončí, když ho vypneš nebo přestaneš na cestu jet. Fotky dokumentů
             ukládáme bez údajů o místě pořízení, PDF beze změny.
+          </li>
+          <li>
+            <b>Diktování</b>: když ťukneš na mikrofon, hlas se převádí na text
+            přímo v telefonu. Nahrávka se nikam neposílá ani neukládá a po
+            přepsání zmizí. Jazykový model (asi 410&nbsp;MB) se jednou stáhne ze
+            serveru Hugging Face, až na tvoje ťuknutí. Ten při stažení uvidí
+            tvoji IP adresu, nic dalšího o tobě od nás nedostane. Mikrofon můžeš
+            kdykoli vypnout v nastavení telefonu.
           </li>
           <li>
             <b>Hlášení chyb</b>: když aplikace spadne nebo se něco nepovede,
