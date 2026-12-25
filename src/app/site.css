@@ -14,25 +14,26 @@
   padding-block: clamp(64px, 9vw, 128px);
   background: var(--paper);
   color: var(--ink);
+  --ring: var(--forest);
 }
 
 .band-forest {
   background: var(--forest);
   color: var(--paper);
+  --ring: var(--ochre);
 }
 
 .band-ink {
   background: var(--ink);
   color: var(--paper);
+  --ring: var(--ochre);
 }
 
 .band-ochre {
   background: var(--ochre);
   color: var(--ink);
-}
-
-.band-ochre :focus-visible {
-  outline-color: var(--ink);
+  --ring: var(--ink);
+  --shadow: rgba(92, 56, 4, 0.38);
 }
 
 .h-xl,
@@ -64,6 +65,7 @@
   max-width: 34em;
   font-size: clamp(17px, 1.6vw, 20px);
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .more-link {
@@ -139,6 +141,7 @@
   color: var(--paper);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+  --ring: var(--ochre);
 }
 
 .site-nav {
@@ -175,6 +178,17 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* Telefony 320 px: lišta se jinak nevejde. */
+@media (max-width: 359.98px) {
+  .site-actions {
+    gap: 4px;
+  }
+
+  .site-actions .btn {
+    padding-inline: 12px;
+  }
 }
 
 .site-menu summary {
@@ -331,6 +345,7 @@
   padding-block: 56px 112px;
   background: var(--forest-deep);
   color: var(--paper);
+  --ring: var(--ochre);
 }
 
 .foot-cols {
@@ -391,7 +406,7 @@
   padding-top: 20px;
   border-top: 1px solid rgba(242, 244, 238, 0.18);
   color: var(--paper-dim);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 @media (min-width: 900px) {
@@ -549,7 +564,7 @@
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
-  padding: 4px 12px;
+  padding: 4px 13px;
   border-radius: 8px;
   cursor: pointer;
 }
@@ -653,8 +668,18 @@
 
 /* Vrstevnice pod horní lištou nezačínají ostrou hranou. */
 .hero2 > .contours {
-  -webkit-mask-image: linear-gradient(transparent, #000 200px);
-  mask-image: linear-gradient(transparent, #000 200px);
+  /* Plynulý náběh, ať není vidět hrana přechodu. */
+  --fade: linear-gradient(
+    transparent,
+    rgba(0, 0, 0, 0.07) 33px,
+    rgba(0, 0, 0, 0.26) 67px,
+    rgba(0, 0, 0, 0.5) 100px,
+    rgba(0, 0, 0, 0.74) 133px,
+    rgba(0, 0, 0, 0.93) 167px,
+    #000 200px
+  );
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
 }
 
 .hero2 .os-hide-ios {
@@ -809,7 +834,7 @@
 .group-chat li b {
   display: block;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .group-chat li:last-child {
@@ -862,6 +887,7 @@
   background: var(--paper);
   color: var(--ink);
   scroll-margin-top: 60px;
+  --ring: var(--forest);
 }
 
 .part {
@@ -885,6 +911,15 @@
   line-height: 1.15;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+.quote-line {
+  display: block;
+}
+
+/* Uvozovka visí vlevo, písmena lícují s nadpisem. */
+.quote-hang {
+  text-indent: -0.45em;
 }
 
 .chapter h3 {
@@ -930,7 +965,7 @@
     position: relative;
     min-height: 56vh;
     margin-left: 14px;
-    padding: 24px 0 24px 56px;
+    padding: 24px 0 24px 52px;
   }
 
   /* Poslední kapitola dá telefonu místo, ať nezajede pod lištu. */
@@ -968,12 +1003,15 @@
     width: min(300px, calc((100vh - 128px) * 0.46));
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.2s ease, visibility 0.2s;
+    /* Odcházející zůstane krytý pod novým a zmizí až potom, ať neprosvítá pozadí. */
+    transition: opacity 0s 0.2s, visibility 0s 0.2s;
   }
 
   .trip-screen.on {
+    z-index: 1;
     opacity: 1;
     visibility: visible;
+    transition: opacity 0.2s ease, visibility 0s;
   }
 }
 
@@ -1149,6 +1187,7 @@
 
 .story2 {
   background: #fff;
+  --ring: var(--forest);
 }
 
 .story2-grid {
@@ -1217,13 +1256,13 @@
 
 .story2-chat b {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .story2 figcaption {
   margin-top: 8px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   text-align: right;
 }
 
