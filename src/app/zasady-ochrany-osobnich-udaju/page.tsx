@@ -202,8 +202,8 @@ export default function PrivacyPage() {
             serveru Hugging Face, až na tvoje ťuknutí. Ten při stažení uvidí
             tvoji IP adresu, nic dalšího o tobě od nás nedostane. Mikrofon můžeš
             kdykoli vypnout v nastavení telefonu.
-            </li>
-            <li>
+          </li>
+          <li>
             <b>Srdíčka a výběr fotek</b>: aby aplikace vybírala do reportů lepší
             fotky, učí se z toho, co v jejím návrhu změníš, a ze srdíček u
             reportů. Fotky přitom hodnotí jen v telefonu. Na server jdou jen
