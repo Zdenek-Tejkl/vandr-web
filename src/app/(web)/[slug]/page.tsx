@@ -44,7 +44,7 @@ export default async function FeaturePage({ params }: Props) {
 
   return (
     <JoinProvider>
-      <JsonLd data={[breadcrumbLd(crumbs), faqLd(f.faq)]} />
+      <JsonLd data={[breadcrumbLd(crumbs), faqLd([f.answer, ...f.faq])]} />
       <SiteHeader />
       <main className="pg">
         <section className="pg-hero band-forest">
@@ -69,6 +69,13 @@ export default async function FeaturePage({ params }: Props) {
               </div>
               <Phone screen={f.screen} alt={f.alt} sizes="(min-width: 900px) 320px, 68vw" lcp className="pg-phone" />
             </div>
+          </div>
+        </section>
+
+        <section className="band pg-answer">
+          <div className="wrap">
+            <h2 className="h-md">{f.answer.q}</h2>
+            <p className="pg-big">{f.answer.a}</p>
           </div>
         </section>
 

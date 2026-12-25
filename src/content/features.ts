@@ -8,6 +8,8 @@ export type Feature = {
   description: string;
   h1: string;
   lead: string;
+  /** Otázka, kterou lidé hledají, a odpověď ve dvou větách. Vyhledávače a AI ji citují celou. */
+  answer: { q: string; a: string };
   screen: string;
   alt: string;
   before: { title: string; text: string };
@@ -27,6 +29,10 @@ export const features: Feature[] = [
       "Jak naplánovat dovolenou s kamarády bez Excelu a stovek zpráv: hlasování o termínu, plán po dnech, letenky i místa v jedné appce. Zdarma.",
     h1: "Naplánuj cestu s partou. Bez Excelu.",
     lead: "Vandr drží termín, dopravu, letenky, místa i ankety v jedné skupině. Všichni vidí to samé a nikdo se neptá „a kdy že to jedeme?“.",
+    answer: {
+      q: "Jak naplánovat dovolenou s kamarády?",
+      a: "Nejdřív se domluvte na termínu, pak na rozpočtu a teprve potom na zemi. Vandr k tomu dá partě ankety, společný plán po dnech i místo na letenky. Zdarma.",
+    },
     screen: "souhrn",
     alt: "Vandr: plán cesty do Gruzie s termínem, dopravou, místy a hlasováním",
     before: {
@@ -74,6 +80,10 @@ export const features: Feature[] = [
       "Aplikace na rozdělení výdajů na cestě s přáteli. Zapíšeš útratu v jakékoli měně a Vandr spočítá, kdo komu kolik pošle. Zdarma a česky.",
     h1: "Kdo komu dluží? Neřeš. Vandr to ví.",
     lead: "Zapisujte útraty v jakékoli měně a na konci cesty uvidíte, kdo komu kolik pošle. Bez kalkulačky a bez trapných připomínek.",
+    answer: {
+      q: "Jak rozdělit výdaje na dovolené?",
+      a: "Zapisujte každou útratu hned: kdo platil, kolik a koho se týká. Na konci se dluhy proti sobě odečtou a stačí pár převodů. Vandr to spočítá za vás.",
+    },
     screen: "vydaje",
     alt: "Vandr: bilance výdajů v korunách a eurech a seznam, kdo komu dluží",
     before: {
@@ -113,6 +123,10 @@ export const features: Feature[] = [
       "Pas, letenky a pojištění v jednom zamčeném trezoru. Pro případ nouze je nasdílíš partě, se kterou jedeš. Zdarma v aplikaci Vandr.",
     h1: "Pas, letenky, pojištění. V jednom trezoru.",
     lead: "Nahraješ doklady do Vandru a máš je v telefonu pod zámkem. A když se něco stane, může je za tebe vytáhnout parta.",
+    answer: {
+      q: "Jaké doklady si vzít na cestu?",
+      a: "Pas nebo občanku, cestovní pojištění, kartičku pojištěnce a letenky. Originály měj u sebe a kopie v telefonu pod zámkem, třeba v trezoru Vandru.",
+    },
     screen: "trezor",
     alt: "Vandr: trezor s letenkou, pasem a cestovním pojištěním",
     before: {
@@ -158,6 +172,10 @@ export const features: Feature[] = [
       "Fotky z cesty chodí partě samy a v plné kvalitě, mezi Androidem i iPhonem. Konec posílání po jedné. Aplikace Vandr je zdarma.",
     h1: "Fotky z cesty má celá parta. Samy od sebe.",
     lead: "Zapneš sdílení a fotky z cesty se objeví ve skupině. Co vyfotil kámoš, máš v mobilu i ty, a v plné kvalitě.",
+    answer: {
+      q: "Jak sdílet fotky z dovolené v plné kvalitě?",
+      a: "Neposílej je po jedné přes chat, ten je většinou zmenší. Vezmi si na to appku, která umí poslat originály. Ve Vandru se fotky z cesty objeví partě samy.",
+    },
     screen: "fotky",
     alt: "Vandr: fotky z cesty po Albánii na jednom místě",
     before: {
@@ -197,6 +215,10 @@ export const features: Feature[] = [
       "Cestovní deník v mobilu bez psaní: Vandr z fotek složí report s trasou, kilometry a místy. Rodina ho uvidí i bez appky. Zdarma.",
     h1: "Cestovní deník, který nemusíš psát.",
     lead: "Cestou pošleš pár fotek a dvě věty. Po návratu z toho Vandr složí report s trasou, kilometry a tím nejlepším, co jste nafotili.",
+    answer: {
+      q: "Jak si vést cestovní deník v mobilu?",
+      a: "Stačí pár fotek a jedna věta denně. Vandr si k nim drží datum a místo, nakreslí trasu a po návratu z toho složí report.",
+    },
     screen: "report",
     alt: "Vandr: report Kavkaz nočními vlaky, 2 země, 7 dní, 498 kilometrů",
     before: {
@@ -242,6 +264,10 @@ export const features: Feature[] = [
       "Místa, která nenajdeš v průvodci: hidden gems od přátel, jejich přátel a od nás na jedné mapě. Turistické pasti lidé sami vyřadí. Zdarma.",
     h1: "Nejlepší místo nenajdeš v průvodci.",
     lead: "Najdeš ho u člověka, který tam byl. Ve Vandru máš na mapě tipy od přátel, jejich přátel i od nás a do plánu je hodíš jedním ťuknutím.",
+    answer: {
+      q: "Co je hidden gem a jak ho najít?",
+      a: "Hidden gem je místo nebo akce, kam můžeš zajít a kde nestojí davy. Najdeš ho přes lidi, co tam fakt byli. Ve Vandru máš jejich tipy na mapě.",
+    },
     screen: "mapa",
     alt: "Vandr: mapa Evropy s tipy podle kategorií dobrodružství, relax, příroda, památky a jídlo",
     before: {

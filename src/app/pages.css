@@ -117,6 +117,19 @@
   line-height: 1.45;
 }
 
+.pg-answer {
+  background: var(--ochre);
+}
+
+.pg .band.pg-answer {
+  padding-block: clamp(32px, 4vw, 48px);
+}
+
+.pg-answer .pg-big {
+  max-width: 40em;
+  margin-top: 12px;
+}
+
 .pg-big + .pg-big,
 .pg-duo .h-lg + .pg-big {
   margin-top: 24px !important;

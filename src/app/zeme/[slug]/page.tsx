@@ -3,9 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FinalCta } from "@/components/FinalCta";
 import { JoinProvider } from "@/components/JoinProvider";
-import { breadcrumbLd, Crumbs, JsonLd } from "@/components/PageBits";
+import { breadcrumbLd, Crumbs, faqLd, JsonLd } from "@/components/PageBits";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { countryTo } from "@/content/country-to";
 import { site } from "@/lib/config";
 import { guideBySlug, guides, type Guide } from "@/lib/guides";
 import { pageMetadata } from "@/lib/seo";
@@ -62,6 +63,14 @@ export default async function CountryPage({ params }: Props) {
     { name: g.name, path },
   ];
   const when = bestMonths(g);
+  const to = countryTo[g.slug];
+  const months = `${when.ideal ? "" : "Nejlíp vychází: "}${monthList(when.months)}`;
+  const ask = {
+    visa: `Potřebuješ ${to} vízum?`,
+    when: `Kdy jet ${to}?`,
+    docs: `Jaké doklady si vzít ${to}?`,
+    way: `Jak se dostat ${to}?`,
+  };
   const mzv = g.sources.find((s) => s.includes("mzv.gov.cz"));
   const risky = g.safety.level >= 3;
   const safety = (
@@ -75,6 +84,12 @@ export default async function CountryPage({ params }: Props) {
       <JsonLd
         data={[
           breadcrumbLd(crumbs),
+          faqLd([
+            { q: ask.visa, a: g.visa_cz.text },
+            { q: ask.when, a: months },
+            { q: ask.docs, a: g.documents },
+            { q: ask.way, a: g.getting_there },
+          ]),
           {
             "@type": "WebPage",
             url: `${site.url}${path}`,
@@ -108,7 +123,7 @@ export default async function CountryPage({ params }: Props) {
         <div className="band answers">
           <div className="wrap answers-grid">
             <section>
-              <h2>Potřebuješ vízum?</h2>
+              <h2>{ask.visa}</h2>
               <p className={g.visa_cz.text.length > 80 ? "answers-long" : undefined}>{g.visa_cz.text}</p>
             </section>
             <section>
@@ -125,18 +140,15 @@ export default async function CountryPage({ params }: Props) {
               <p>{g.languages.official.join(", ")}</p>
             </section>
             <section>
-              <h2>Kdy jet?</h2>
-              <p>
-                {when.ideal ? "" : "Nejlíp vychází: "}
-                {monthList(when.months)}
-              </p>
+              <h2>{ask.when}</h2>
+              <p>{months}</p>
             </section>
           </div>
         </div>
 
         <div className="band topics">
           <div className="wrap">
-            <Section title="Co si vzít za doklady?">
+            <Section title={ask.docs}>
               <p>{g.documents}</p>
             </Section>
             {!risky && safety}
@@ -160,7 +172,7 @@ export default async function CountryPage({ params }: Props) {
             <Section title="Na co si dát pozor">
               <List items={g.scams} />
             </Section>
-            <Section title="Jak se tam dostat?">
+            <Section title={ask.way}>
               <p>{g.getting_there}</p>
             </Section>
             <Section title="Zdroje">
