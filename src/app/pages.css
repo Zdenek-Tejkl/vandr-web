@@ -1,0 +1,680 @@
+/* Podstránky: funkce, země a mapa. Obecné třídy (.wrap, .band, .h-xl ...) jsou v site.css. */
+
+.pg {
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.pg h1,
+.pg h2,
+.pg h3,
+.pg p {
+  margin: 0;
+}
+
+.pg .band-forest ::selection {
+  background: var(--ochre);
+  color: var(--ink);
+}
+
+.pg .band-ochre summary:focus-visible,
+.pg .band-ochre a:focus-visible {
+  outline-color: var(--ink);
+}
+
+.pg .band {
+  padding-block: clamp(56px, 6vw, 88px);
+}
+
+/* ---- Úvod stránky ---- */
+
+.pg-hero {
+  padding-block: 12px clamp(56px, 7vw, 104px);
+}
+
+.pg-title {
+  max-width: 12em;
+  margin-top: clamp(20px, 4vw, 48px) !important;
+}
+
+.pg-hero .lead {
+  margin-top: 24px;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  color: var(--paper-dim);
+}
+
+.crumbs li + li::before {
+  content: "/";
+  padding-inline: 10px;
+  opacity: 0.6;
+}
+
+.crumbs a,
+.crumbs span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.pg-hero-grid {
+  display: grid;
+  gap: 48px;
+  margin-top: 20px;
+}
+
+.pg-cta {
+  margin-top: 32px;
+}
+
+.pg-phone {
+  width: min(68vw, 300px);
+  height: fit-content;
+  justify-self: center;
+}
+
+@media (min-width: 900px) {
+  .pg-hero-grid {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    align-items: center;
+    gap: 80px;
+    margin-top: 32px;
+  }
+
+  .pg-phone {
+    width: 320px;
+  }
+
+  .pg-hero-grid .pg-phone {
+    rotate: 3deg;
+  }
+}
+
+/* ---- Rozložení pásů ---- */
+
+.pg-split {
+  display: grid;
+  gap: 28px;
+}
+
+.pg-duo {
+  display: grid;
+  gap: 48px;
+  align-items: center;
+}
+
+.pg-big {
+  max-width: 28em;
+  font-size: clamp(20px, 2.2vw, 27px);
+  line-height: 1.45;
+}
+
+.pg-big + .pg-big,
+.pg-duo .h-lg + .pg-big {
+  margin-top: 24px !important;
+}
+
+@media (min-width: 900px) {
+  .pg-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 80px;
+    align-items: start;
+  }
+
+  .pg-duo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 80px;
+  }
+}
+
+/* ---- Trasa: tečkovaná čára se značkami ---- */
+
+.pg-route {
+  border-top: 1px solid var(--line);
+}
+
+.trail {
+  margin: 48px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trail li {
+  position: relative;
+  padding: 0 0 56px 56px;
+}
+
+.trail li::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 34px;
+  bottom: 0;
+  border-left: 4px dotted var(--forest);
+}
+
+.trail li:last-child {
+  padding-bottom: 0;
+}
+
+.trail li:last-child::before {
+  display: none;
+}
+
+.trail .trail-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.trail p {
+  max-width: 34em;
+  margin-top: 10px;
+  font-size: clamp(17px, 1.6vw, 20px);
+}
+
+@media (min-width: 900px) {
+  /* Na široké ploše stojí nadpis vlevo a trasa vedle něj. */
+  .pg-route .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 80px;
+  }
+
+  .trail {
+    margin-top: 8px;
+  }
+
+  .trail li {
+    padding-left: 72px;
+  }
+}
+
+/* ---- Rady ---- */
+
+.pg-tips {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pg-tips li {
+  display: grid;
+  gap: 8px 48px;
+  padding-block: 28px;
+  border-top: 2px solid rgba(28, 30, 26, 0.35);
+}
+
+.pg-tips p {
+  max-width: 30em;
+  font-size: clamp(18px, 1.8vw, 22px);
+}
+
+@media (min-width: 900px) {
+  .pg-tips li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+/* ---- Otázky ---- */
+
+.pg-faq details {
+  border-bottom: 2px solid var(--line);
+}
+
+.pg-faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 72px;
+  padding-block: 16px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.15;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pg-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.pg-faq summary::after {
+  content: "+";
+  font-size: 32px;
+  color: var(--forest);
+}
+
+.pg-faq details[open] summary::after {
+  content: "\2212";
+}
+
+.pg-faq p {
+  max-width: 34em;
+  padding-bottom: 24px;
+  font-size: 18px;
+}
+
+/* ---- Rozcestník na další stránky ---- */
+
+.pg-related {
+  border-top: 1px solid var(--line);
+}
+
+.plates {
+  display: grid;
+  gap: 16px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plate {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.plate .trail-mark {
+  flex: none;
+}
+
+.plate-text {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  width: 100%;
+  max-width: 640px;
+  padding: 16px 48px 18px 20px;
+  background: var(--ochre);
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%);
+}
+
+.plate-text b {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.1;
+}
+
+.plate-text span {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.plate:hover b {
+  text-decoration: underline;
+}
+
+.plate:focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (min-width: 900px) {
+  .plates {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px 32px;
+  }
+
+  .plate {
+    align-items: stretch;
+    height: 100%;
+  }
+
+  .plate .trail-mark {
+    align-self: center;
+  }
+}
+
+/* ---- Přehled zemí ---- */
+
+.search {
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+  margin-bottom: 64px;
+}
+
+.search label {
+  font-weight: 700;
+}
+
+.search input {
+  min-height: 60px;
+  padding: 0 18px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 600 20px var(--body);
+}
+
+.continent + .continent {
+  margin-top: 72px;
+}
+
+.continent ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  column-gap: 40px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.continent li {
+  border-top: 1px solid var(--line);
+}
+
+.continent a {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  height: 100%;
+  min-height: 44px;
+  padding-block: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.continent a b {
+  font-family: var(--display);
+  font-size: 23px;
+  line-height: 1.15;
+}
+
+.continent a span {
+  font-size: 17px;
+  color: var(--muted);
+}
+
+.continent a:hover b {
+  text-decoration: underline;
+}
+
+/* ---- Stránka země ---- */
+
+.stamp {
+  max-width: 34em;
+  margin-top: 24px !important;
+  font-size: 18px;
+  color: var(--paper-muted);
+}
+
+.stamp a {
+  display: inline-block;
+  padding-block: 8px;
+}
+
+.pg .band.answers {
+  padding-block: clamp(32px, 4vw, 48px);
+}
+
+.answers-grid {
+  display: grid;
+  gap: 0 40px;
+}
+
+.answers section {
+  padding-block: 18px;
+  border-top: 3px solid var(--ink);
+}
+
+.answers h2 {
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.answers p {
+  margin-top: 8px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(24px, 2.7vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.answers small {
+  display: block;
+  margin-top: 8px;
+  font: 600 19px/1.4 var(--body);
+  letter-spacing: 0;
+}
+
+@media (min-width: 820px) {
+  .answers-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.pg-risk {
+  padding-block: 32px;
+  background: var(--ochre);
+}
+
+.pg-risk .topic {
+  border: 0;
+  padding: 0;
+}
+
+.warning {
+  font-size: clamp(21px, 2.4vw, 28px) !important;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pg .band.topics {
+  padding-top: 0;
+}
+
+.topic {
+  display: grid;
+  gap: 14px 32px;
+  padding-block: clamp(28px, 3vw, 40px);
+  border-top: 1px solid var(--line);
+}
+
+.topic > div {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+  max-width: 40em;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+}
+
+@media (min-width: 900px) {
+  .topic {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.points {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  position: relative;
+  padding-left: 28px;
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.68em;
+  width: 14px;
+  height: 4px;
+  background: var(--forest);
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+}
+
+.converter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  max-width: 460px;
+}
+
+.converter label {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.converter input {
+  width: 100%;
+  min-width: 0;
+  min-height: 60px;
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: 800 26px var(--display);
+}
+
+.converter p {
+  grid-column: 1 / -1;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+/* Počasí */
+
+.climate {
+  margin: 0;
+}
+
+.climate-chart {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 2px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.climate-col {
+  display: grid;
+}
+
+/* Nahoře a dole místo na popisky teplot. */
+.climate-plot {
+  position: relative;
+  height: 200px;
+  margin-block: 22px 24px;
+}
+
+.climate-bar {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  min-height: 4px;
+  border-radius: 6px;
+  background: var(--forest);
+}
+
+.climate-max,
+.climate-min {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.climate-max {
+  bottom: calc(100% + 2px);
+}
+
+.climate-min {
+  top: calc(100% + 2px);
+  font-weight: 500;
+}
+
+.climate-month {
+  padding-top: 6px;
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+.climate-rain {
+  color: var(--muted);
+}
+
+.climate figcaption {
+  margin-top: 12px;
+  font-size: 17px;
+  color: var(--muted);
+}
+
+/* ---- Sousední země ---- */
+
+.pg-next {
+  border-top: 1px solid var(--line);
+}
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.inline-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ---- Velká mapa ---- */
+
+.pg-map .lead {
+  margin-bottom: clamp(32px, 4vw, 56px) !important;
+}
+
+/* Delší odpověď o vízu menším písmem, ať nepřeroste ostatní. */
+.answers .answers-long {
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.25;
+}

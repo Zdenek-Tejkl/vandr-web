@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { googlePlayDefault, site, stores } from "./config";
+import { home } from "@/content/home";
 import { copy } from "./copy";
 
 // Metadata stránek a strukturovaná data na jednom místě.
@@ -57,8 +58,13 @@ export function pageMetadata({ title, description, path, index = true, sharePath
   };
 }
 
-// Obrazovky aplikace pro strukturovaná data (stejné soubory jako na stránce).
-const appScreens = ["souhrn", "planovac", "skupina", "profil", "hlasovani", "rozvrh", "vydaje", "gem", "report"];
+// Obrazovky aplikace pro strukturovaná data: stejné, v jakém pořadí jdou po úvodní stránce.
+const appScreens = [
+  ...home.parts.slice(0, 2).flatMap((p) => p.chapters.map((c) => c.screen)),
+  home.vault.screen,
+  ...home.parts[2].chapters.map((c) => c.screen),
+  ...home.flex.phones.map((p) => p.screen),
+];
 
 /**
  * Strukturovaná data úvodní stránky (schema.org, JSON-LD), jeden propojený graf:
@@ -130,7 +136,7 @@ export function homeStructuredData() {
         "@id": id("faq"),
         inLanguage: "cs",
         isPartOf: { "@id": id("webpage") },
-        mainEntity: copy.faq.items.map((f) => ({
+        mainEntity: home.faq.items.map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },

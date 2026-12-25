@@ -56,8 +56,8 @@ export default function PrivacyPage() {
           <li>
             <b>Otisk IP adresy</b>: jednosměrný otisk, ne samotná adresa. Chrání
             před spamem a před zneužitím pozvánek (třeba když by si někdo zval
-            sám sebe). Záznamy o pokusech mažeme do 24 hodin, otisk u zápisu po
-            30 dnech.
+            sám sebe). Záznamy o pokusech mažeme do 24&nbsp;hodin, otisk u zápisu po
+            30&nbsp;dnech.
           </li>
         </ul>
 
@@ -69,11 +69,11 @@ export default function PrivacyPage() {
           IP adresy zpracováváme z oprávněného zájmu na ochraně webu před
           zneužitím.
         </p>
-        <p>Zapsat se můžeš, jen když je ti aspoň 15 let.</p>
+        <p>Zapsat se můžeš, jen když je ti aspoň 15&nbsp;let.</p>
 
         <h2>Jak dlouho</h2>
         <p>
-          Do vydání Vandru v App Storu a nejdéle 6 měsíců po něm, pak údaje
+          Do vydání Vandru v App Storu a nejdéle 6&nbsp;měsíců po něm, pak údaje
           smažeme.
           Odhlášením se tvůj záznam smaže hned a celý (e-mail, pořadí, kód i
           odpověď). Kamarádi, kteří se zapsali přes tvůj odkaz, na seznamu
@@ -156,8 +156,8 @@ export default function PrivacyPage() {
             aplikace má přístup k fotkám, jednou se tě zeptá, jestli má fotky z
             cest posílat do skupiny sama. Bez tvého souhlasu to nedělá. Když
             souhlasíš, hledá při otevření v galerii fotky vyfocené od začátku
-            cesty (nejvýš 30 dní zpátky) a zmenšené je pošle do skupiny,
-            nejdřív 3 hodiny po vyfocení, pokud čekání nepřeskočíš. S fotkou se
+            cesty (nejvýš 30&nbsp;dní zpátky) a zmenšené je pošle do skupiny,
+            nejdřív 3&nbsp;hodiny po vyfocení, pokud čekání nepřeskočíš. S fotkou se
             pošle i datum pořízení a místo v přesnosti, kterou máš nastavenou.
             Uvidí je všichni ve skupině, i ti, kdo cestu jen sledují. Jednotlivé
             fotky můžeš odškrtnout a posílání u každé cesty zapnout nebo vypnout
@@ -166,7 +166,7 @@ export default function PrivacyPage() {
           <li>
             <b>Fotky v plné kvalitě</b>: do skupiny se posílá zmenšená fotka.
             Originál zůstává v tvém telefonu. Do našeho úložiště se nahraje jen
-            dočasně (14 dní po odeslání, nebo 3 dny po žádosti někoho z party) a
+            dočasně (14&nbsp;dní po odeslání, nebo 3&nbsp;dny po žádosti někoho z party) a
             pak se smaže. Originál může obsahovat datum a místo pořízení, proto
             ho vidí jen ti, kdo s tebou jedou. Sdílení originálů jde vypnout v
             Soukromí. Originály fotek, které jsi do skupiny poslal(a), si
@@ -201,7 +201,7 @@ export default function PrivacyPage() {
             stala, verzi aplikace a systému a čas. Uložíme to k tvému účtu,
             abychom chybu našli a opravili. Obsah, který do Vandru dáváš, se
             neposílá a z popisu aplikace předem odstraní e-maily, odkazy a
-            dlouhá čísla. Hlášení starší než 90 dní mažeme. Když smažeš účet,
+            dlouhá čísla. Hlášení starší než 90&nbsp;dní mažeme. Když smažeš účet,
             zůstanou do té doby bez vazby na tebe.
           </li>
           <li>
@@ -231,9 +231,9 @@ export default function PrivacyPage() {
           kontaktům jen s tvým souhlasem v telefonu, který můžeš kdykoli vzít
           zpět. Údaje držíme, dokud máš účet. Dokument z trezoru smažeš kdykoli.
           Když u něj máš zapnuté mazání (u letenek a jízdenek s datem platnosti
-          je zapnuté od začátku), 7 dní po konci platnosti ho už nikdo neuvidí a
+          je zapnuté od začátku), 7&nbsp;dní po konci platnosti ho už nikdo neuvidí a
           soubor se smaže, až trezor příště otevřeš. Originály fotek nejvýš po dobu uvedenou výše,
-          záznamy serveru nejvýš 90 dní.
+          záznamy serveru nejvýš 90&nbsp;dní.
         </p>
 
         <h2>Smazání účtu</h2>

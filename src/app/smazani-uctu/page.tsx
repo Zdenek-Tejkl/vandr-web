@@ -42,7 +42,7 @@ export default function DeleteAccountPage() {
           >
             {site.contactEmail}
           </a>{" "}
-          s předmětem „Smazání účtu Vandr“. Účet smažeme do 30 dní a dáme ti
+          s předmětem „Smazání účtu Vandr“. Účet smažeme do 30&nbsp;dní a dáme ti
           vědět. Kvůli ochraně tvého účtu mažeme jen na žádost z e-mailu účtu.
         </p>
 
@@ -68,7 +68,7 @@ export default function DeleteAccountPage() {
           </li>
           <li>
             Záznamy serveru (čas a adresa požadavku) se samy smažou nejpozději
-            do 90 dní.
+            do 90&nbsp;dní.
           </li>
         </ul>
 

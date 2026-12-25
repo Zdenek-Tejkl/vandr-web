@@ -5,6 +5,7 @@ import { ClarityConsent } from "@/components/ClarityConsent";
 import { appStoreId, site } from "@/lib/config";
 import { copy } from "@/lib/copy";
 import "./globals.css";
+import "./site.css";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin", "latin-ext"],
@@ -26,11 +27,12 @@ export const metadata: Metadata = {
   keywords: [
     "vandr",
     "aplikace na cestování",
-    "plánovač cest",
-    "cestovní deník",
+    "aplikace pro cestovatele",
+    "plánování cest s přáteli",
+    "rozdělení výdajů na dovolené",
     "mapa navštívených zemí",
-    "skryté poklady",
-    "vandr android",
+    "cestovní deník",
+    "hidden gems",
   ],
   applicationName: site.name,
   // Výchozí náhled odkazu pro stránky bez vlastního (chybová stránka, odhlášení).
