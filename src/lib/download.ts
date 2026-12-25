@@ -57,9 +57,9 @@ export function storeUrl(platform: Exclude<Platform, "other">, stores: Stores, u
   return url.toString();
 }
 
-/** Kam poslat návštěvníka z /stahnout: do jeho obchodu, jinak na stránku k výběru (počítač, obchod chybí). */
+/** Kam poslat návštěvníka z /stahnout: do jeho obchodu, z počítače na Google Play, jinak na stránku k výběru (obchod chybí). */
 export function downloadTarget(userAgent: string | null | undefined, stores: Stores, utm: Utm = {}): string {
   const platform = platformOf(userAgent);
-  const direct = platform === "other" ? null : storeUrl(platform, stores, utm);
+  const direct = storeUrl(platform === "other" ? "android" : platform, stores, utm);
   return direct ?? "/#stahnout";
 }
