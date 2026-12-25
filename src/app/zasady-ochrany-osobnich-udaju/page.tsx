@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <Logo id="cat-doc" />
         </Link>
         <h1>Zásady ochrany osobních údajů</h1>
-        <p className="doc-meta">Platné od 24. 12. 2026</p>
+        <p className="doc-meta">Platné od 25. 12. 2026</p>
 
         <h2>Kdo tvoje údaje zpracovává</h2>
         <p>
@@ -194,6 +194,15 @@ export default function PrivacyPage() {
             Na začátku jsou vybrané všechny a můžeš je odškrtnout. Sdílení
             skončí, když ho vypneš nebo přestaneš na cestu jet. Fotky dokumentů
             ukládáme bez údajů o místě pořízení, PDF beze změny.
+          </li>
+          <li>
+            <b>Srdíčka a výběr fotek</b>: aby aplikace vybírala do reportů lepší
+            fotky, učí se z toho, co v jejím návrhu změníš, a ze srdíček u
+            reportů. Fotky přitom hodnotí jen v telefonu. Na server jdou jen
+            čísla, třeba jak moc máš rád barevné fotky nebo moře a kolik jich v
+            reportu je. Z čísel všech lidí počítáme společný průměr a tvoje
+            vlastní čísla nikomu neukazujeme. Srdíčko u reportu uvidí ti, kdo
+            report můžou otevřít. Všechno zmizí se smazáním účtu.
           </li>
           <li>
             <b>Hlášení chyb</b>: když aplikace spadne nebo se něco nepovede,
