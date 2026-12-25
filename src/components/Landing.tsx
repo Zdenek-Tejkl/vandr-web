@@ -1,52 +1,87 @@
+import Image from "next/image";
 import Link from "next/link";
-import { downloadPath, iosWaitlist, site } from "@/lib/config";
+import kotor from "../../public/demo/kotor.jpg";
+import { home } from "@/content/home";
+import { iosWaitlist } from "@/lib/config";
 import { copy } from "@/lib/copy";
 import { homeStructuredData } from "@/lib/seo";
-import { Logo } from "./Brand";
-import { DownloadButton, IphoneWaitlist, PlayBadge, StickyCta } from "./Download";
-import { CheckIcon, ChevronIcon } from "./Icons";
-import { InstagramFollow } from "./InstagramFollow";
+import { IphoneWaitlist, PlayBadge } from "./Download";
+import { ChevronIcon } from "./Icons";
+import { Contours, FinalCta } from "./FinalCta";
 import { JoinProvider } from "./JoinProvider";
 import { Phone } from "./Phone";
-import { Qr } from "./Qr";
+import { PlanetPicker } from "./PlanetPicker";
+import { SiteFooter } from "./SiteFooter";
+import { SiteHeader } from "./SiteHeader";
+import { Signpost } from "./Signpost";
+import { TripPhone } from "./TripPhone";
+
+// "Věta. Věta." na věty, každá na svůj řádek.
+const sentences = (s: string) => s.split(/(?<=[.!?])\s+/);
+
+type Part = (typeof home.parts)[number];
+
+// Kapitoly jedné části cesty. Na počítači vedle nich stojí jeden telefon, na mobilu má každá svůj.
+function Chapters({ parts, id }: { parts: Part[]; id?: string }) {
+  const screens = parts.flatMap((p) => p.chapters.map(({ id, screen, alt }) => ({ id, screen, alt })));
+  return (
+    <section className="chapters" id={id}>
+      <div className="wrap chapters-grid">
+        <div className="chapters-text">
+          {parts.map((part) => (
+            <div key={part.sign} className="part">
+              <Signpost title={part.sign} note={part.note} as="h2" />
+              {part.chapters.map((c) => (
+                <article key={c.id} id={c.id} className="chapter">
+                  <p className="chapter-before">{c.before}</p>
+                  <h3 className="h-md">{c.title}</h3>
+                  <p className="lead">{c.text}</p>
+                  <Link href={c.link.href} className="more-link" prefetch={false}>
+                    {c.link.label}
+                  </Link>
+                  <div className="chapter-phone">
+                    <Phone screen={c.screen} alt={c.alt} sizes="(min-width: 1024px) 1px, 280px" />
+                  </div>
+                </article>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div className="chapters-side">
+          <TripPhone screens={screens} />
+        </div>
+      </div>
+    </section>
+  );
+}
 
 // Jedna stránka, jeden cíl: stáhnout aplikaci.
 // Android: odznak Google Play hned nahoře, pak v liště, dole na mobilu a na konci stránky.
 // iPhone: Vandr v App Storu zatím není, proto místo tlačítka waiting list (majitel 26. 11. 2026).
-// Počítač: odznak Google Play, QR kód a pod ním waiting list pro iPhone.
+// Počítač: odznak Google Play, na konci QR kód a waiting list pro iPhone.
 // Co se komu ukáže, řídí třídy os-* podle html[data-os] (skript v layout.tsx), takže stránka
 // zůstává statická a nic neproblikne. Bez skriptu se ukáže verze pro počítač.
 export function Landing({ refCode }: { refCode?: string } = {}) {
   const jsonLd = homeStructuredData();
+  const { hero, chaos, parts, vault, planet, flex, swap, story, faq } = home;
 
   return (
     <JoinProvider refCode={refCode}>
-      <header className="top">
-        <div className="wrap top-in">
-          {/* prefetch={false}: logo vede na stránku, na které návštěvník už je. Next by ji jinak
-              hned po načtení stahoval podruhé (dva zbytečné dotazy na mobilních datech). */}
-          <Link href="/" className="top-logo" aria-label="Vandr" prefetch={false}>
-            <Logo id="cat-top" />
-          </Link>
-          <DownloadButton place="top" />
-        </div>
-      </header>
+      <SiteHeader />
 
-      <main>
-        {/* 1. Hlavní blok: co to je a tlačítko ke stažení, bez scrollování */}
-        <section className="hero">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <h1>
-                <span>{copy.hero.main}</span> <em>{copy.hero.accent}</em>
+      <main className="home">
+        <section className="hero2">
+          <Contours />
+          <div className="wrap hero2-in">
+            <div className="hero2-copy">
+              <h1 className="h-xl">
+                <span>{copy.hero.main}</span> <span>{copy.hero.accent}</span>
               </h1>
-              <p className="sub">{copy.hero.sub}</p>
+              <p className="lead">{hero.sub}</p>
               <div className="cta" id="hero-cta">
                 <div className="os-hide-ios">
                   <PlayBadge place="hero" />
-                  <p className="cta-note">
-                    <CheckIcon size={16} /> {copy.download.note}
-                  </p>
+                  <p className="cta-note">{copy.download.note}</p>
                   {iosWaitlist && (
                     <a className="iphone-link os-only-desktop" href="#iphone">
                       {copy.download.iphoneLink}
@@ -57,178 +92,166 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
                   <IphoneWaitlist id="email-hero" primary />
                 </div>
               </div>
-            </div>
-            <div className="hero-visual" aria-hidden="true">
-              <Phone
-                screen="skupina"
-                alt=""
-                sizes="(min-width: 1024px) 250px, 0px"
-                className="phone-back"
-              />
-              <Phone
-                screen="souhrn"
-                alt=""
-                sizes="(min-width: 1024px) 280px, 64vw"
-                lcp
-                className="phone-front"
-              />
-            </div>
-            <p className="sr-only">{copy.hero.alt}</p>
-          </div>
-        </section>
-
-        {/* Tři čísla, která platí */}
-        <section className="facts" aria-label="Vandr v číslech">
-          <ul className="wrap facts-list">
-            {copy.facts.map((f) => (
-              <li key={f.label}>
-                <b>{f.n}</b>
-                <span>{f.label}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* 2. Příběh: proč Vandr vznikl */}
-        <section className="story" aria-labelledby="story-title">
-          <div className="wrap story-in">
-            <div className="story-copy">
-              <p className="eyebrow">{copy.story.eyebrow}</p>
-              <h2 id="story-title">{copy.story.title}</h2>
-              {copy.story.paragraphs.map((t) => (
-                <p key={t}>{t}</p>
-              ))}
-            </div>
-            <div className="story-chat" aria-hidden="true">
-              <div className="story-photo">
-                <span>📍 Kotor, Černá Hora</span>
-              </div>
-              {copy.story.bubbles.map((b, i) => (
-                <div
-                  key={b.text}
-                  className={`bubble${i === 0 ? " bubble-me" : ""}`}
-                >
-                  <b>{b.who}</b>
-                  {b.text}
-                </div>
-              ))}
-              <div className="story-reacts">❤️ 12 · 😍 7 · 🔥 4</div>
+              <a className="more-link" href="#co-umi">
+                {hero.more}
+              </a>
             </div>
           </div>
-        </section>
-
-        {/* 3. Tři hlavní věci: plánování, hidden gems, reporty */}
-        <section className="pillars" aria-labelledby="pillars-title">
-          <div className="wrap">
-            <p className="eyebrow">{copy.pillars.eyebrow}</p>
-            <h2 id="pillars-title">{copy.pillars.title}</h2>
-            <ol className="pillars-list">
-              {copy.pillars.items.map((s, i) => (
-                <li key={s.screen} className="pillar">
-                  <Phone
-                    screen={s.screen}
-                    alt={s.alt}
-                    sizes="(min-width: 1024px) 270px, 62vw"
-                  />
-                  <div className="pillar-text">
-                    <span className="step-n" aria-hidden="true">
-                      {i + 1}
-                    </span>
-                    <h3>{s.title}</h3>
-                    <p>{s.text}</p>
-                    <ul className="ticks ticks-dark">
-                      {s.points.map((pt) => (
-                        <li key={pt}>
-                          <CheckIcon size={18} /> {pt}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
+          <div className="hero2-planet">
+            <PlanetPicker size="hero" />
           </div>
+          {/* Jen na počítači: ať je appka vidět hned. Na mobilu je skrytý a nestahuje se. */}
+          <Phone screen={parts[1].chapters[2].screen} alt={parts[1].chapters[2].alt} sizes="(min-width: 1024px) 260px, 1px" className="hero2-phone" eager />
         </section>
 
-        {/* 4. Jak to jde: čtyři kroky bez obrázků */}
-        <section className="flow" aria-labelledby="flow-title">
-          <div className="wrap">
-            <p className="eyebrow eyebrow-light">{copy.steps.eyebrow}</p>
-            <h2 id="flow-title">{copy.steps.title}</h2>
-            <ol className="flow-list">
-              {copy.steps.items.map((s, i) => (
-                <li key={s.title}>
-                  <span className="flow-n" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  <b>{s.title}</b>
-                  <span>{s.text}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* 5. Profil s planetou */}
-        <section className="planet" aria-labelledby="planet-title">
-          <div className="wrap planet-in">
-            <div className="planet-copy">
-              <p className="eyebrow eyebrow-light">{copy.planet.eyebrow}</p>
-              <h2 id="planet-title">{copy.planet.title}</h2>
-              <p className="sub">{copy.planet.text}</p>
-              <ul className="ticks">
-                {copy.planet.points.map((p) => (
-                  <li key={p}>
-                    <CheckIcon size={18} /> {p}
+        <section className="band chaos" aria-labelledby="chaos-title">
+          <div className="wrap chaos-grid">
+            <div className="chaos-copy">
+              <h2 id="chaos-title" className="chaos-title">
+                {sentences(chaos.title).map((s) => (
+                  <span key={s}>{s} </span>
+                ))}
+              </h2>
+              <p className="lead">{chaos.text}</p>
+            </div>
+            <figure className="group-chat">
+              <figcaption>{chaos.chatName}</figcaption>
+              <ul>
+                {chaos.chat.map((m) => (
+                  <li key={m.text}>
+                    <b>{m.who}</b>
+                    <span>{m.text}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-            <Phone
-              screen="profil"
-              alt={copy.planet.alt}
-              sizes="(min-width: 1024px) 280px, 64vw"
-              className="planet-phone"
-            />
+              <p>{chaos.seen}</p>
+            </figure>
+          </div>
+          <div className="wrap chaos-turn">
+            <p className="h-md">{chaos.turn}</p>
+            <span className="route" aria-hidden="true" />
           </div>
         </section>
 
-        {/* 6. Další obrazovky */}
-        <section className="screens" aria-labelledby="screens-title">
-          <div className="wrap">
-            <p className="eyebrow">{copy.screens.eyebrow}</p>
-            <h2 id="screens-title">{copy.screens.title}</h2>
+        <Chapters parts={parts.slice(0, 2)} id="co-umi" />
+
+        <section className="band band-ink vault" aria-labelledby="vault-title">
+          <div className="wrap vault-grid">
+            <div className="vault-copy">
+              <h2 id="vault-title" className="h-lg">
+                {sentences(vault.title).map((s) => (
+                  <span key={s}>{s} </span>
+                ))}
+              </h2>
+              <p className="lead">{vault.text}</p>
+              <ul>
+                {vault.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <Link href={vault.link.href} className="more-link" prefetch={false}>
+                {vault.link.label}
+              </Link>
+            </div>
+            <Phone screen={vault.screen} alt={vault.alt} sizes="(min-width: 1024px) 320px, 280px" />
           </div>
-          {/* tabIndex: pás se posouvá do stran a bez fokusu by se k dalším obrazovkám
-              klávesnicí nedalo dostat (šipky posouvají jen prvek, který má fokus). */}
-          <ul className="screens-list" tabIndex={0} aria-labelledby="screens-title">
-            {copy.screens.items.map((item) => (
-              <li key={item.name}>
-                <figure>
-                  <Phone
-                    screen={item.name}
-                    alt={item.alt}
-                    sizes="(min-width: 1024px) 210px, 56vw"
-                  />
-                  <figcaption>
-                    <b>{item.title}</b> {item.text}
-                  </figcaption>
-                </figure>
+        </section>
+
+        <Chapters parts={parts.slice(2)} />
+
+        <section className="band band-forest planet2" aria-labelledby="planet-title">
+          <div className="wrap">
+            <div className="section-head">
+              <h2 id="planet-title" className="h-lg">
+                {planet.title}
+              </h2>
+              <p className="lead">{planet.text}</p>
+            </div>
+            <PlanetPicker size="full" />
+          </div>
+        </section>
+
+        <section className="band band-ochre flex" aria-labelledby="flex-title">
+          <div className="wrap section-head">
+            <h2 id="flex-title" className="h-lg">
+              {flex.title}
+            </h2>
+            <p className="lead">{flex.text}</p>
+          </div>
+          {/* tabIndex: na mobilu se pás posouvá do stran i klávesnicí */}
+          <ul className="fan" tabIndex={0} aria-labelledby="flex-title">
+            {flex.phones.map((p) => (
+              <li key={p.screen}>
+                <Phone screen={p.screen} alt={p.alt} sizes="(min-width: 1024px) 300px, 250px" />
               </li>
             ))}
           </ul>
-          <p className="wrap screens-note">{copy.screens.note}</p>
         </section>
 
-        {/* 5. Otázky, které brzdí stažení */}
-        <section className="faq" aria-labelledby="faq-title">
-          <div className="wrap faq-in">
-            <h2 id="faq-title">{copy.faq.title}</h2>
-            <div className="faq-list">
-              {copy.faq.items.map((f) => (
+        <section className="band swap" aria-labelledby="swap-title">
+          <div className="wrap">
+            <h2 id="swap-title" className="h-lg">
+              {swap.title}
+            </h2>
+            <ul>
+              {swap.rows.map((r) => (
+                <li key={r.now}>
+                  <s>{r.old}</s>
+                  <b>{r.now}</b>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="band story2" aria-labelledby="story-title">
+          <div className="wrap story2-grid">
+            <div className="story2-copy">
+              <h2 id="story-title" className="h-lg">
+                {story.title}
+              </h2>
+              {story.paragraphs.map((t) => (
+                <p key={t} className="lead">
+                  {t}
+                </p>
+              ))}
+            </div>
+            <figure className="story2-visual">
+              <div className="story2-photo">
+                <Image src={kotor} alt={story.place} fill sizes="(min-width: 1024px) 520px, 100vw" />
+                <span>{story.place}</span>
+              </div>
+              <div className="story2-chat">
+                {story.bubbles.map((b, i) => (
+                  <p key={b.text} className={i === 0 ? "mine" : undefined}>
+                    <b>{b.who}</b>
+                    {b.text}
+                  </p>
+                ))}
+              </div>
+              <figcaption>
+                <a
+                  href="https://commons.wikimedia.org/wiki/File:Kotor-Montenegro-Scurda.jpg"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  Foto: Bjørn Christian Tørrissen, CC BY-SA 4.0
+                </a>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className="band faq2" aria-labelledby="faq-title">
+          <div className="wrap faq2-grid">
+            <h2 id="faq-title" className="h-lg">
+              {faq.title}
+            </h2>
+            <div>
+              {faq.items.map((f) => (
                 <details key={f.q}>
                   <summary>
-                    {f.q} <ChevronIcon />
+                    {f.q} <ChevronIcon size={26} />
                   </summary>
                   <p>{f.a}</p>
                 </details>
@@ -237,63 +260,10 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
           </div>
         </section>
 
-        {/* 6. Poslední výzva: tlačítka a na počítači QR kód */}
-        <section className="final" id="stahnout" aria-labelledby="final-title">
-          <div className="wrap final-in">
-            <div className="final-copy">
-              <h2 id="final-title">{copy.final.title}</h2>
-              <p className="sub">{copy.final.text}</p>
-              <div className="cta" id="final-cta">
-                <div className="os-hide-ios">
-                  <PlayBadge place="final" />
-                  <p className="cta-note">
-                    <CheckIcon size={16} /> {copy.download.note}
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="qr-card os-only-desktop">
-              <Qr value={`${site.shortUrl}${downloadPath}?utm_source=qr`} label={copy.download.qrAlt} />
-              <p>
-                <b>{copy.download.qrTitle}</b>
-                {copy.download.qrText}
-              </p>
-            </div>
-          </div>
-          {/* Waiting list pro iPhone: na iPhonu i na počítači, na Androidu ne. */}
-          <div className="wrap os-hide-android" id="iphone">
-            <div className="iphone-card">
-              <IphoneWaitlist id="email-final" ask />
-            </div>
-          </div>
-          <div className="wrap">
-            <InstagramFollow />
-          </div>
-          <footer className="wrap foot">
-            <span className="foot-copy">{copy.footer}</span>
-            <Link
-              href="/zasady-ochrany-osobnich-udaju"
-              className="foot-privacy"
-            >
-              {copy.privacyLink}
-            </Link>
-            <Link href="/smazani-uctu" className="foot-privacy">
-              Smazání účtu
-            </Link>
-            <span className="foot-tm">{copy.download.trademark}</span>
-            <span className="socials">
-              <a href={site.instagram} rel="noopener" target="_blank">
-                Instagram
-              </a>
-              <a href={site.tiktok} rel="noopener" target="_blank">
-                TikTok
-              </a>
-            </span>
-          </footer>
-        </section>
+        <FinalCta />
       </main>
 
-      <StickyCta watch="hero-cta" hideAt="final-cta" />
+      <SiteFooter />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

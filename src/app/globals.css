@@ -1,4 +1,4 @@
-/* Vandr: stránka ke stažení aplikace. Mobil na prvním místě, vzhled podle návrhu webu a brand manuálu. */
+/* Vandr: základní styly (pozvánka, cesta, textové stránky, formulář). Úvod je v site.css. Mobil na prvním místě, vzhled podle návrhu webu a brand manuálu. */
 :root {
   --forest: #1f4d3a;
   --ember: #e4572e;
@@ -120,20 +120,6 @@ a {
   letter-spacing: -1px;
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.2;
-  padding: 3px 9px;
-  border-radius: 99px;
-  background: var(--ochre);
-  color: var(--ink);
-  white-space: nowrap;
-}
-
 .card {
   background: #fff;
   border: 1px solid var(--line);
@@ -181,12 +167,6 @@ a {
   width: 100%;
   min-height: 56px;
   font-size: 18px;
-}
-
-.btn-forest {
-  background: var(--forest);
-  color: var(--paper);
-  font-size: 17px;
 }
 
 .btn-ochre {
@@ -251,43 +231,6 @@ a {
   font-size: 15px;
 }
 
-/* ---- 1. Hlavní blok ---- */
-
-.hero {
-  padding-top: 18px;
-  overflow: hidden;
-}
-
-.hero-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.hero h1 {
-  /* "pro cestovatele." se musí vejít na jeden řádek i na úzkém telefonu. */
-  font-size: clamp(30px, 9.7vw, 58px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.hero h1 span,
-.hero h1 em {
-  display: block;
-}
-
-.hero h1 em {
-  font-style: normal;
-  color: var(--ochre);
-  white-space: nowrap;
-}
-
 .sub {
   max-width: 34em;
   color: var(--paper-muted);
@@ -319,64 +262,6 @@ a {
   color: var(--ochre);
 }
 
-.soon {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  padding: 8px 14px;
-  border-radius: 99px;
-  background: var(--ochre);
-  color: var(--ink);
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.stores {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.store {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 54px;
-  padding: 6px 16px;
-  border: 1px solid rgba(242, 244, 238, 0.3);
-  border-radius: 14px;
-  background: var(--ink);
-  color: var(--paper);
-  text-decoration: none;
-  transition: filter 0.15s ease;
-}
-
-a.store:hover {
-  filter: brightness(1.25);
-}
-
-.store-small {
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  opacity: 0.8;
-}
-
-.store-name {
-  font-family: var(--display);
-  font-size: 19px;
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.store-soon {
-  opacity: 0.6;
-  cursor: default;
-}
-
 /* Telefon s obrazovkou aplikace */
 
 .phone {
@@ -388,417 +273,16 @@ a.store:hover {
 
 .phone img {
   display: block;
+  /* dokud obrázek nedorazí, svítí barva Mapa, ne černý rámeček */
+  background: var(--paper);
   width: 100%;
   height: auto;
   border-radius: 28px;
 }
 
-/* Na mobilu jeden telefon, který vykukuje zpod tlačítek (láká scrollovat). */
-.hero-visual {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  height: 330px;
-}
-
-.phone-front {
-  width: min(66vw, 280px);
-  height: fit-content;
-}
-
-.phone-back {
-  display: none;
-}
-
-/* ---- Tři čísla ---- */
-
-.facts {
-  position: relative;
-  z-index: 1;
-  background: #183d2e;
-  border-top: 1px solid rgba(242, 244, 238, 0.12);
-}
-
-.facts-list {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 0 auto;
-  padding-block: 18px;
-  list-style: none;
-  text-align: center;
-}
-
-.facts-list b {
-  display: block;
-  color: var(--ochre);
-  font-family: var(--display);
-  font-size: clamp(24px, 7vw, 40px);
-  font-weight: 800;
-  line-height: 1.1;
-}
-
-.facts-list span {
-  display: block;
-  color: var(--paper-muted);
-  font-size: 13px;
-  line-height: 1.3;
-}
-
-/* ---- 2. Jak to funguje ---- */
-
-.steps,
-.screens,
-.faq {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.steps {
-  padding-block: 52px 16px;
-}
-
-.steps h2,
-.screens h2,
-.faq h2 {
-  margin-top: 8px;
-  color: var(--forest);
-  font-size: clamp(30px, 8.4vw, 44px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.steps-list {
-  display: grid;
-  gap: 36px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.step {
-  display: grid;
-  gap: 18px;
-  justify-items: center;
-}
-
-/* V krocích stačí horní část obrazovky, ať stránka není nekonečná. */
-.step .phone {
-  width: min(64vw, 260px);
-  max-height: 380px;
-  overflow: hidden;
-  padding-bottom: 0;
-  border-radius: 34px 34px 0 0;
-  box-shadow: 0 18px 36px rgba(28, 30, 26, 0.16);
-}
-
-.step .phone img {
-  border-radius: 28px 28px 0 0;
-}
-
-.step-text {
-  position: relative;
-  width: 100%;
-  max-width: 420px;
-  padding: 18px 18px 18px 64px;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: #fff;
-  margin-top: -18px;
-}
-
-.step-n {
-  position: absolute;
-  left: 16px;
-  top: 16px;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--ochre);
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.step h3 {
-  color: var(--forest);
-  font-size: 21px;
-  font-weight: 800;
-}
-
-.step p {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.45;
-}
-
-/* ---- 3. Profil s planetou ---- */
-
-.planet {
-  padding-top: 52px;
-  overflow: hidden;
-}
-
-.planet-in {
-  display: grid;
-  gap: 28px;
-  justify-items: center;
-}
-
-.planet-copy {
-  display: grid;
-  gap: 14px;
-  width: 100%;
-}
-
-.planet h2,
-.final h2 {
-  font-size: clamp(32px, 9vw, 52px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.ticks {
-  display: grid;
-  gap: 10px;
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.ticks li {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.ticks svg {
-  flex: none;
-  margin-top: 2px;
-  color: var(--ochre);
-}
-
-.planet-phone {
-  width: min(66vw, 280px);
-  max-height: 400px;
-  overflow: hidden;
-  padding-bottom: 0;
-  border-radius: 34px 34px 0 0;
-}
-
-.planet-phone img {
-  border-radius: 28px 28px 0 0;
-}
-
-/* ---- 4. Další obrazovky: na mobilu posuvný pás ---- */
-
-.screens {
-  padding-block: 52px 36px;
-}
-
-.screens-list {
-  display: flex;
-  gap: 16px;
-  margin: 24px 0 0;
-  padding: 4px 20px 18px;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 20px;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-
-.screens-list::-webkit-scrollbar {
-  display: none;
-}
-
-/* Pás obrazovek jde posouvat i klávesnicí (tabindex v Landing.tsx). Obrys při fokusu dovnitř,
-   pás je přes celou šířku a vnější obrys by se ořízl. Myš ani dotyk ho neuvidí. */
-.screens-list:focus-visible {
-  outline-offset: -3px;
-}
-
-.screens-list li {
-  flex: 0 0 56vw;
-  max-width: 230px;
-  scroll-snap-align: start;
-}
-
-.screens figure {
-  display: grid;
-  gap: 12px;
-  margin: 0;
-}
-
-.screens .phone {
-  box-shadow: 0 14px 28px rgba(28, 30, 26, 0.16);
-}
-
-.screens figcaption {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.4;
-}
-
-.screens figcaption b {
-  display: block;
-  color: var(--ink);
-  font-size: 17px;
-}
-
-.screens-note {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* ---- 5. Otázky ---- */
-
-.faq {
-  padding-block: 20px 56px;
-}
-
-.faq-in {
-  display: grid;
-  gap: 20px;
-}
-
-.faq-list {
-  display: grid;
-  gap: 10px;
-  max-width: 720px;
-}
-
-.faq details {
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: #fff;
-}
-
-.faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 56px;
-  padding: 10px 16px;
-  color: var(--forest);
-  font-size: 17px;
-  font-weight: 700;
-  cursor: pointer;
-  list-style: none;
-}
-
-.faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq summary svg {
-  flex: none;
-  transition: transform 0.15s ease;
-}
-
-.faq details[open] summary svg {
-  transform: rotate(180deg);
-}
-
-.faq details p {
-  padding: 0 16px 16px;
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-/* ---- 6. Poslední výzva ---- */
-
-.final {
-  padding-top: 56px;
-  /* místo pro lištu dole na mobilu */
-  padding-bottom: 76px;
-}
-
-.final-in {
-  display: grid;
-  gap: 28px;
-  margin-bottom: 28px;
-}
-
-.final-copy {
-  display: grid;
-  gap: 14px;
-}
-
 /* QR kód má smysl jen na počítači. */
 .qr-card {
   display: none;
-}
-
-/* ---- Lišta dole na mobilu ---- */
-
-.sticky {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  background: var(--ink);
-  color: var(--paper);
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
-  transform: translateY(110%);
-  transition: transform 0.22s ease;
-}
-
-.sticky-on {
-  transform: translateY(0);
-}
-
-.sticky-text {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--paper-dim);
-  font-size: 13px;
-  line-height: 1.25;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.sticky-text b {
-  display: block;
-  color: var(--paper);
-  font-family: var(--display);
-  font-size: 17px;
-}
-
-.sticky .btn {
-  flex: none;
-  min-height: 46px;
-  padding: 0 18px;
-  font-size: 16px;
-}
-
-@media (min-width: 640px) {
-  .steps-list {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-  }
-  .step .phone {
-    width: 100%;
-    max-width: 250px;
-  }
-  .screens-list li {
-    flex-basis: 220px;
-  }
 }
 
 @media (min-width: 1024px) {
@@ -808,116 +292,11 @@ a.store:hover {
   .top-in {
     min-height: 72px;
   }
-  .hero {
-    padding-top: 36px;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    align-items: center;
-    gap: 40px;
-  }
-  .hero-copy {
-    gap: 22px;
-    padding-block: 28px 64px;
-  }
-  .hero h1 {
-    font-size: clamp(54px, 5.6vw, 76px);
-  }
+
   .sub {
     font-size: 21px;
   }
-  .hero-visual {
-    height: 600px;
-    justify-content: flex-end;
-    align-self: end;
-  }
-  .phone-front {
-    position: absolute;
-    right: 20px;
-    bottom: -110px;
-    width: 290px;
-    z-index: 2;
-  }
-  .phone-back {
-    display: block;
-    position: absolute;
-    right: 250px;
-    bottom: -190px;
-    width: 250px;
-    transform: rotate(-7deg);
-    opacity: 0.96;
-  }
-  .facts-list {
-    padding-block: 26px;
-  }
-  .facts-list span {
-    font-size: 16px;
-  }
-  .steps {
-    padding-block: 88px 32px;
-  }
-  .steps-list {
-    gap: 32px;
-    margin-top: 44px;
-  }
-  .step .phone {
-    max-width: 270px;
-    max-height: 430px;
-  }
-  .planet {
-    padding-top: 88px;
-  }
-  .planet-in {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: 64px;
-  }
-  .planet-copy {
-    gap: 20px;
-    padding-bottom: 88px;
-  }
-  .ticks {
-    font-size: 18px;
-  }
-  .planet-phone {
-    width: 300px;
-    max-height: 520px;
-  }
-  .screens {
-    padding-block: 88px 48px;
-  }
-  .screens-list {
-    max-width: 1200px;
-    margin-inline: auto;
-    padding-inline: 40px;
-    justify-content: space-between;
-    overflow: visible;
-  }
-  .screens-list li {
-    flex: 1 1 0;
-    max-width: 210px;
-  }
-  .faq {
-    padding-block: 32px 96px;
-  }
-  .faq-in {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 48px;
-  }
-  .final {
-    padding-top: 96px;
-    padding-bottom: 0;
-  }
-  .final-in {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 64px;
-    margin-bottom: 48px;
-  }
-  .final-copy {
-    gap: 20px;
-  }
+
   .qr-card {
     display: grid;
     justify-items: center;
@@ -944,10 +323,6 @@ a.store:hover {
     color: var(--forest);
     font-family: var(--display);
     font-size: 18px;
-  }
-  /* Na počítači je tlačítko v horní liště, spodní lišta není potřeba. */
-  .sticky {
-    display: none;
   }
 }
 
@@ -1034,74 +409,6 @@ a.store:hover {
   }
 }
 
-/* ---- Patička ---- */
-
-.foot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  margin-top: 28px;
-  padding-block: 28px;
-  border-top: 1px solid rgba(242, 244, 238, 0.18);
-  font-size: 14px;
-}
-
-.foot-copy {
-  order: 3;
-  /* Kontrast 4,55 : 1 na lesní zelené (WCAG AA chce u malého textu aspoň 4,5 : 1).
-     Dřívější #a5b0a7 měla 4,3 : 1. Okem je rozdíl neznatelný. */
-  color: #aab5ac;
-  font-size: 12px;
-}
-
-.foot-privacy {
-  order: 2;
-  color: var(--paper-dim);
-  text-underline-offset: 2px;
-}
-
-.socials {
-  order: 1;
-  display: flex;
-  gap: 10px;
-}
-
-.socials a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid rgba(242, 244, 238, 0.4);
-  border-radius: 99px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.socials a:hover {
-  color: var(--ochre);
-}
-
-@media (min-width: 1024px) {
-  .foot {
-    flex-direction: row;
-    justify-content: space-between;
-    margin-top: 48px;
-    padding-block: 24px 32px;
-    font-size: 15px;
-  }
-  .foot-copy {
-    order: 0;
-    font-size: 15px;
-  }
-  .foot-privacy {
-    order: 0;
-  }
-  .socials {
-    order: 0;
-  }
-}
-
 /* ---- Textové stránky ---- */
 
 .doc {
@@ -1139,6 +446,10 @@ a.store:hover {
 
 .doc-dark h1 {
   color: var(--paper);
+}
+
+.doc h1 + p {
+  margin-top: 12px;
 }
 
 .doc h2 {
@@ -1358,296 +669,6 @@ a.store:hover {
   margin-top: 22px;
 }
 
-/* ---- Příběh z Balkánu ---- */
-
-.story {
-  background: var(--paper);
-  color: var(--ink);
-  padding-block: 56px 48px;
-}
-
-.story-in {
-  display: grid;
-  gap: 32px;
-}
-
-.story-copy {
-  display: grid;
-  gap: 14px;
-}
-
-.story h2,
-.pillars h2 {
-  color: var(--forest);
-  font-size: clamp(30px, 8.4vw, 46px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-.story-copy p {
-  color: var(--muted);
-  font-size: 18px;
-  line-height: 1.55;
-}
-
-.story-copy p:last-child {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.story-chat {
-  display: grid;
-  gap: 10px;
-  align-content: start;
-  max-width: 400px;
-  width: 100%;
-  justify-self: center;
-  padding: 18px;
-  border-radius: 28px;
-  background: var(--forest);
-  transform: rotate(-1.5deg);
-  box-shadow: 0 24px 48px rgba(28, 30, 26, 0.22);
-}
-
-.story-photo {
-  position: relative;
-  height: 170px;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 78% 26%, #f6d58a 0 9%, transparent 10%),
-    linear-gradient(180deg, #8fc1d8 0%, #cfe6ee 48%, #2f6b51 49%, #1f4d3a 70%, #3b7a8f 71%, #2b5f73 100%);
-  overflow: hidden;
-}
-
-.story-photo span {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 99px;
-  background: rgba(28, 30, 26, 0.7);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.bubble {
-  justify-self: start;
-  max-width: 86%;
-  padding: 10px 14px;
-  border-radius: 18px 18px 18px 6px;
-  background: var(--paper);
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.4;
-}
-
-.bubble b {
-  display: block;
-  color: var(--forest);
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.bubble-me {
-  justify-self: end;
-  border-radius: 18px 18px 6px 18px;
-  background: var(--ochre);
-}
-
-.bubble-me b {
-  color: var(--ink);
-}
-
-.story-reacts {
-  justify-self: end;
-  color: var(--paper-dim);
-  font-size: 14px;
-}
-
-/* ---- Tři hlavní věci ---- */
-
-.pillars {
-  background: var(--paper);
-  color: var(--ink);
-  padding-block: 24px 56px;
-}
-
-.pillars-list {
-  display: grid;
-  gap: 44px;
-  margin: 28px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pillar {
-  display: grid;
-  gap: 18px;
-  justify-items: center;
-}
-
-.pillar .phone {
-  width: min(66vw, 270px);
-  max-height: 440px;
-  overflow: hidden;
-  padding-bottom: 0;
-  border-radius: 34px 34px 0 0;
-  box-shadow: 0 18px 36px rgba(28, 30, 26, 0.16);
-}
-
-.pillar .phone img {
-  border-radius: 28px 28px 0 0;
-}
-
-.pillar-text {
-  position: relative;
-  display: grid;
-  gap: 10px;
-  width: 100%;
-  max-width: 460px;
-  margin-top: -18px;
-  padding: 20px 20px 20px 66px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: #fff;
-}
-
-.pillar h3 {
-  color: var(--forest);
-  font-size: 23px;
-  font-weight: 800;
-}
-
-.pillar p {
-  color: var(--muted);
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.ticks-dark {
-  color: var(--ink);
-  font-size: 15px;
-}
-
-.ticks-dark svg {
-  color: var(--land);
-}
-
-/* ---- Jak to jde ---- */
-
-.flow {
-  padding-block: 52px;
-}
-
-.flow h2 {
-  margin-top: 8px;
-  font-size: clamp(30px, 8.4vw, 44px);
-}
-
-.flow-list {
-  display: grid;
-  gap: 12px;
-  margin: 24px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.flow-list li {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  column-gap: 14px;
-  align-items: center;
-  padding: 14px 16px;
-  border-radius: 18px;
-  background: rgba(242, 244, 238, 0.08);
-}
-
-.flow-n {
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--ochre);
-  color: var(--ink);
-  font-family: var(--display);
-  font-size: 20px;
-  font-weight: 800;
-}
-
-.flow-list b {
-  font-size: 18px;
-}
-
-.flow-list li > span:last-child {
-  color: var(--paper-muted);
-  font-size: 15px;
-}
-
-@media (min-width: 1024px) {
-  .story {
-    padding-block: 96px 72px;
-  }
-
-  .story-in {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 72px;
-    align-items: center;
-  }
-
-  .pillars {
-    padding-block: 32px 96px;
-  }
-
-  .pillar {
-    grid-template-columns: 300px minmax(0, 1fr);
-    justify-items: start;
-    align-items: center;
-    gap: 56px;
-  }
-
-  .pillar:nth-child(even) {
-    grid-template-columns: minmax(0, 1fr) 300px;
-  }
-
-  .pillar:nth-child(even) .phone {
-    order: 2;
-  }
-
-  .pillar .phone {
-    width: 280px;
-    max-height: 560px;
-  }
-
-  .pillar-text {
-    margin-top: 0;
-    max-width: 520px;
-  }
-
-  .flow {
-    padding-block: 88px;
-  }
-
-  .flow-list {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
-  }
-
-  .flow-list li {
-    grid-template-columns: 1fr;
-    row-gap: 10px;
-    align-content: start;
-    padding: 22px;
-  }
-
-  .flow-n {
-    grid-row: auto;
-  }
-}
-
 /* Cesta pro blízké bez appky (/c/<kód>) */
 .shared {
   padding: 28px 0 56px;
@@ -1656,6 +677,15 @@ a.store:hover {
 .shared-title {
   font-size: clamp(32px, 8vw, 52px);
   overflow-wrap: anywhere;
+}
+
+.shared-title + .sub {
+  margin-top: 12px;
+}
+
+.shared-title ~ .cta {
+  max-width: 320px;
+  margin-top: 24px;
 }
 
 .shared-meta {
@@ -1755,7 +785,8 @@ a.store:hover {
 .admin-tile span { font-size: 14px; opacity: 0.75; }
 .admin-table { overflow-x: auto; }
 .admin-table table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.admin-table th, .admin-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #dce3da; white-space: nowrap; }
+.admin-table th,
+.admin-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #dce3da; white-space: nowrap; }
 .admin-off td { opacity: 0.45; text-decoration: line-through; }
 
 /* ---- Waiting list pro iPhone (formulář, z dřívějšího waiting listu) ---- */
@@ -1906,8 +937,6 @@ a.store:hover {
 .thanks-hero .eyebrow {
   margin-top: 10px;
 }
-
-
 
 .thanks-note {
   max-width: 420px;
@@ -2072,26 +1101,8 @@ a.store:hover {
   text-underline-offset: 3px;
 }
 
-.iphone-card {
-  max-width: 640px;
-  margin-bottom: 8px;
-  padding: 22px 20px;
-  border: 1px solid rgba(242, 244, 238, 0.18);
-  border-radius: 24px;
-  background: rgba(242, 244, 238, 0.06);
-  scroll-margin-top: 80px;
-}
-
 #iphone {
   scroll-margin-top: 80px;
-}
-
-.foot-tm {
-  order: 4;
-  max-width: 420px;
-  color: var(--paper-dim);
-  font-size: 12px;
-  text-align: center;
 }
 
 @media (min-width: 1024px) {

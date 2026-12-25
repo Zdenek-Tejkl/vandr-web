@@ -1,14 +1,14 @@
 "use client";
 
 import { track } from "@vercel/analytics";
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { downloadPath, iosWaitlist, stores } from "@/lib/config";
 import { copy } from "@/lib/copy";
 import { platformOf, storeUrl, utmFrom, type Platform, type Utm } from "@/lib/download";
 import { DownloadIcon, PhoneIcon } from "./Icons";
 import { WaitlistForm } from "./WaitlistForm";
 
-type Place = "hero" | "top" | "sticky" | "final" | "invite" | "trip";
+type Place = "hero" | "top" | "final" | "invite" | "trip";
 
 const noop = () => () => {};
 // Zařízení a adresa se za života stránky nemění, stačí je přečíst jednou po načtení.
@@ -113,41 +113,5 @@ export function DownloadButton({ place, utm: fixedUtm }: { place: Place; utm?: U
       <DownloadIcon size={18} />
       {copy.download.top}
     </a>
-  );
-}
-
-/** Lišta dole na mobilu: objeví se, až hlavní tlačítko odjede z obrazovky, a zmizí u spodní výzvy. */
-export function StickyCta({ watch, hideAt }: { watch: string; hideAt: string }) {
-  const [show, setShow] = useState(false);
-  const state = useRef({ heroGone: false, finalSeen: false });
-  useEffect(() => {
-    const hero = document.getElementById(watch);
-    const end = document.getElementById(hideAt);
-    if (!hero || !("IntersectionObserver" in window)) return;
-    const update = () => setShow(state.current.heroGone && !state.current.finalSeen);
-    const a = new IntersectionObserver(([e]) => {
-      state.current.heroGone = !e.isIntersecting && e.boundingClientRect.top < 0;
-      update();
-    });
-    const b = new IntersectionObserver(([e]) => {
-      state.current.finalSeen = e.isIntersecting;
-      update();
-    });
-    a.observe(hero);
-    if (end) b.observe(end);
-    return () => {
-      a.disconnect();
-      b.disconnect();
-    };
-  }, [watch, hideAt]);
-  // aside s popiskem: lišta leží mimo <main> a čtečky obrazovky by ji jinak braly jako obsah
-  // bez místa na stránce. Vzhled je stejný (styluje se třídou .sticky).
-  return (
-    <aside className={`sticky${show ? " sticky-on" : ""}`} inert={!show} aria-label={copy.download.primary}>
-      <span className="sticky-text">
-        <b>Vandr</b> {copy.hero.main} {copy.hero.accent}
-      </span>
-      <DownloadButton place="sticky" />
-    </aside>
   );
 }
