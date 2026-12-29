@@ -63,6 +63,10 @@ export default function DeleteAccountPage() {
         <h2>Co zůstane</h2>
         <ul>
           <li>
+            Záznam, že a kdy byl účet smazaný a kolik v něm bylo věcí, bez
+            jména a e-mailu.
+          </li>
+          <li>
             Ve skupinách cest a výdajích ostatních zůstane bez tvého jména
             záznam o tom, kdo kolik platil, aby jim seděly účty.
           </li>

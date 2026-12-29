@@ -217,7 +217,7 @@ export default function PrivacyPage() {
           <li>
             <b>Jak aplikaci používáš</b>: jen když s tím souhlasíš. Aplikace se
             jednou zeptá a pak měří, kdy a jak dlouho ji máš otevřenou, na jaké
-            obrazovce, kam ťukáš, že píšeš nebo hledáš, a kolik dat to stojí. Co
+            obrazovce, kam ťukáš a kam odcházíš, že píšeš nebo hledáš, a kolik dat to stojí. Co
             píšeš, hledáš nebo komu, v tom není. Slouží to jen ke zlepšování
             aplikace. Podrobnosti mažeme po 30&nbsp;dnech, denní součty u tvého
             účtu po 400&nbsp;dnech. Souhlas odvoláš v aplikaci v Soukromí. Tím se
@@ -260,7 +260,9 @@ export default function PrivacyPage() {
         <h2>Smazání účtu</h2>
         <p>
           Účet i se všemi daty smažeš přímo v aplikaci v Nastavení, hned a
-          nevratně. Bez aplikace o smazání požádáš podle návodu na stránce{" "}
+          nevratně. Zůstane nám jen záznam, kdy byl účet smazaný a kolik v něm
+          bylo věcí, bez jména a e-mailu. Bez aplikace o smazání požádáš podle
+          návodu na stránce{" "}
           <Link href="/smazani-uctu">Smazání účtu</Link>.
         </p>
 
