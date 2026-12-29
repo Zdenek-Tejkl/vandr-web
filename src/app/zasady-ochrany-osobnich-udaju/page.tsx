@@ -215,15 +215,17 @@ export default function PrivacyPage() {
             zůstanou do té doby bez vazby na tebe.
           </li>
           <li>
-            <b>Jak aplikaci používáš</b>: jen když s tím souhlasíš. Aplikace se
-            jednou zeptá a pak měří, kdy a jak dlouho ji máš otevřenou, na jaké
-            obrazovce, kam ťukáš a kam odcházíš, že píšeš nebo hledáš, a kolik dat to stojí. Co
-            píšeš, hledáš nebo komu, v tom není. Slouží to jen ke zlepšování
-            aplikace. Podrobnosti mažeme po 30&nbsp;dnech, denní součty u tvého
-            účtu po 400&nbsp;dnech. Souhlas odvoláš v aplikaci v Soukromí. Tím se
-            obojí hned smaže a zůstanou jen celkové součty bez vazby na tebe. Bez
-            souhlasu počítáme jen to, kolik místa data lidí zabírají v průměru a
-            jak je server vytížený.
+            <b>Jak aplikaci používáš</b>: abychom našli chyby a místa, kde se
+            aplikace zasekává, měříme, kdy a jak dlouho ji máš otevřenou, na
+            jaké obrazovce, kam ťukáš a kam odcházíš, že píšeš nebo hledáš, a
+            kolik dat to stojí. Co píšeš, hledáš nebo komu, v tom není, stejně
+            jako fotky a poloha. Měření vedeme pod číslem, ne pod jménem ani
+            e-mailem. Je zapnuté od začátku a opíráme ho o oprávněný zájem na
+            aplikaci, která funguje. Vypneš ho kdykoli v aplikaci v Soukromí.
+            Tím se hned smaže všechno, co je s tebou spojené, a zůstanou jen
+            celkové součty. Podrobnosti mažeme po 30&nbsp;dnech, denní součty u
+            tvého účtu po 400&nbsp;dnech. I s vypnutým měřením počítáme to, kolik
+            místa data lidí zabírají v průměru a jak je server vytížený.
           </li>
           <li>
             <b>Technické údaje</b>: přihlašovací údaje relace a záznamy serveru
@@ -250,7 +252,7 @@ export default function PrivacyPage() {
           Údaje zpracováváme, abychom ti mohli poskytovat aplikaci (plnění
           smlouvy, tedy podmínek používání). Polohu a přístup k fotkám a
           kontaktům jen s tvým souhlasem v telefonu, který můžeš kdykoli vzít
-          zpět. Používání aplikace měříme také jen s tvým souhlasem. Údaje držíme, dokud máš účet. Dokument z trezoru smažeš kdykoli.
+          zpět. Používání aplikace měříme na základě oprávněného zájmu a můžeš to kdykoli vypnout v Soukromí. Údaje držíme, dokud máš účet. Dokument z trezoru smažeš kdykoli.
           Když u něj máš zapnuté mazání (u letenek a jízdenek s datem platnosti
           je zapnuté od začátku), 7&nbsp;dní po konci platnosti ho už nikdo neuvidí a
           soubor se smaže, až trezor příště otevřeš. Originály fotek nejvýš po dobu uvedenou výše,
