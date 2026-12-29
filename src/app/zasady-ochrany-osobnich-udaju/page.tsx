@@ -217,8 +217,9 @@ export default function PrivacyPage() {
           <li>
             <b>Jak aplikaci používáš</b>: abychom našli chyby a místa, kde se
             aplikace zasekává, měříme, kdy a jak dlouho ji máš otevřenou, na
-            jaké obrazovce, kam ťukáš a kam odcházíš, že píšeš nebo hledáš, a
-            kolik dat to stojí. Co píšeš, hledáš nebo komu, v tom není, stejně
+            jaké obrazovce, kam ťukáš a kam odcházíš, že píšeš nebo hledáš,
+            kolik dat to stojí a z jakého odkazu byla aplikace nainstalovaná
+            (třeba web nebo Instagram). Co píšeš, hledáš nebo komu, v tom není, stejně
             jako fotky a poloha. Měření vedeme pod číslem, ne pod jménem ani
             e-mailem. Je zapnuté od začátku a opíráme ho o oprávněný zájem na
             aplikaci, která funguje. Vypneš ho kdykoli v aplikaci v Soukromí.
