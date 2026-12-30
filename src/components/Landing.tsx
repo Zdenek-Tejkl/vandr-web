@@ -6,7 +6,7 @@ import { iosWaitlist } from "@/lib/config";
 import { copy } from "@/lib/copy";
 import { homeStructuredData } from "@/lib/seo";
 import { cz } from "@/lib/typo";
-import { IphoneWaitlist, PlayBadge } from "./Download";
+import { AppStoreBadge, IphoneWaitlist, PlayBadge } from "./Download";
 import { ChevronIcon } from "./Icons";
 import { Contours, FinalCta } from "./FinalCta";
 import { JoinProvider } from "./JoinProvider";
@@ -70,8 +70,8 @@ function Chapters({ parts, id }: { parts: Part[]; id?: string }) {
 
 // Jedna stránka, jeden cíl: stáhnout aplikaci.
 // Android: odznak Google Play hned nahoře, pak v liště, dole na mobilu a na konci stránky.
-// iPhone: Vandr v App Storu zatím není, proto místo tlačítka waiting list (majitel 26. 11. 2026).
-// Počítač: odznak Google Play, na konci QR kód a waiting list pro iPhone.
+// iPhone: odznak App Storu.
+// Počítač: oba odznaky, na konci i QR kód.
 // Co se komu ukáže, řídí třídy os-* podle html[data-os] (skript v layout.tsx), takže stránka
 // zůstává statická a nic neproblikne. Bez skriptu se ukáže verze pro počítač.
 export function Landing({ refCode }: { refCode?: string } = {}) {
@@ -94,12 +94,16 @@ export function Landing({ refCode }: { refCode?: string } = {}) {
               <div className="cta" id="hero-cta">
                 <div className="os-hide-ios">
                   <PlayBadge place="hero" />
-                  <p className="cta-note">{copy.download.note}</p>
-                  {iosWaitlist && (
+                  {iosWaitlist ? (
                     <a className="iphone-link os-only-desktop" href="#iphone">
                       {copy.download.iphoneLink}
                     </a>
+                  ) : (
+                    <div className="os-only-desktop">
+                      <AppStoreBadge place="hero" />
+                    </div>
                   )}
+                  <p className="cta-note">{copy.download.note}</p>
                 </div>
                 <div className="os-only-ios">
                   <IphoneWaitlist id="email-hero" primary />

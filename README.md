@@ -2,9 +2,7 @@
 
 Web **Vandr** (vandr.world). Jedna stránka, jeden cíl: stáhnout aplikaci.
 
-**Stav (26. 11. 2026):** Android stahuje z Google Play (odznak Google Play), iPhone dostane
-místo tlačítka **waiting list** (Vandr v App Storu zatím není). Majitel: „waiting list
-potřebujeme jen pro Apple aplikace, jinak ke stažení na Google Play dej tak odkaz.“
+**Stav:** Vandr je na Google Play i v App Storu, web vede do obou obchodů.
 
 ## Co umí
 
@@ -36,7 +34,7 @@ NEXT_PUBLIC_APP_STORE_URL=
 
 - `NEXT_PUBLIC_GOOGLE_PLAY_URL` je nepovinná: bez ní platí výchozí odkaz `https://play.google.com/store/apps/details?id=world.vandr.app` (`src/lib/config.ts`). K odkazu se vždy přidá `referrer` se zdrojem návštěvy
 - Výpis na Google Play je pro veřejnost vidět až po vydání do produkce (nebo otevřeného testování). Do té doby odkaz ukáže „nenalezeno“
-- `NEXT_PUBLIC_APP_STORE_URL`: dokud je prázdná, iPhone dostane waiting list. Po vyplnění dostane iPhone odkaz do App Storu (pak doplnit oficiální odznak Applu a upravit texty o iPhonu v `copy.ts`); číslo aplikace pro lištu v Safari se vezme z odkazu (`id0000000000`)
+- `NEXT_PUBLIC_APP_STORE_URL`: nepovinné, bez ní platí odkaz v `src/lib/config.ts`. Starý waiting list pro iPhone se na webu už neukazuje.
 - Proměnné jsou `NEXT_PUBLIC_*`, po změně je potřeba nové nasazení
 
 ## Spuštění

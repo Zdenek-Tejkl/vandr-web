@@ -33,11 +33,11 @@ export const googlePlayDefault = "https://play.google.com/store/apps/details?id=
 
 // Odkazy na obchody.
 //   NEXT_PUBLIC_GOOGLE_PLAY_URL  jiný odkaz na Google Play (nepovinné, výchozí je googlePlayDefault)
-//   NEXT_PUBLIC_APP_STORE_URL    https://apps.apple.com/cz/app/vandr/id0000000000
-// Dokud App Store prázdný, dostane iPhone místo tlačítka waiting list (majitel 26. 11. 2026:
-// „waiting list potřebujeme jen pro Apple aplikace“).
+//   NEXT_PUBLIC_APP_STORE_URL    jiný odkaz do App Storu (nepovinné, výchozí je appStoreDefault)
+export const appStoreDefault = "https://apps.apple.com/cz/app/vandr-cestuj-s-partou/id6851352235";
+
 export const stores = {
-  ios: httpsUrl(process.env.NEXT_PUBLIC_APP_STORE_URL),
+  ios: httpsUrl(process.env.NEXT_PUBLIC_APP_STORE_URL) || appStoreDefault,
   android: httpsUrl(process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL) || googlePlayDefault,
 };
 

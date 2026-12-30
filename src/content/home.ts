@@ -197,7 +197,7 @@ export const home = {
       },
       {
         q: "Funguje Vandr na iPhonu?",
-        a: "Na Androidu ho stáhneš z Google Play. Verze pro iPhone čeká na schválení u Applu: nech nám e-mail a napíšeme ti, až bude v App Storu.",
+        a: "Na Androidu ho stáhneš z Google Play, na iPhonu z App Storu.",
       },
     ],
   },

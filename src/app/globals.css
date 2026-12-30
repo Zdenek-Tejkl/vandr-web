@@ -1081,6 +1081,26 @@ a {
   gap: 12px;
 }
 
+.appstore-badge {
+  display: inline-block;
+  width: fit-content;
+  /* zarovnání s odznakem Google Play, který má v obrázku okraj */
+  margin-left: 14px;
+  border-radius: 10px;
+  line-height: 0;
+}
+
+.appstore-badge img {
+  display: block;
+  width: auto;
+  height: 58px;
+}
+
+.appstore-badge:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 3px;
+}
+
 .iphone-wait {
   display: flex;
   flex-direction: column;

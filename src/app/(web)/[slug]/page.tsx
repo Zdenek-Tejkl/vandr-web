@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PlayBadge } from "@/components/Download";
+import { AppStoreBadge, PlayBadge } from "@/components/Download";
 import { FinalCta } from "@/components/FinalCta";
 import { JoinProvider } from "@/components/JoinProvider";
 import { breadcrumbLd, Crumbs, Faq, faqLd, JsonLd } from "@/components/PageBits";
@@ -9,8 +9,6 @@ import { Phone } from "@/components/Phone";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { featureBySlug, features } from "@/content/features";
-import { iosWaitlist } from "@/lib/config";
-import { copy } from "@/lib/copy";
 import { pageMetadata } from "@/lib/seo";
 import { MAP_PATH } from "@/lib/seo-pages";
 import "../../pages.css";
@@ -58,13 +56,9 @@ export default async function FeaturePage({ params }: Props) {
                   <div className="os-hide-ios">
                     <PlayBadge place="hero" />
                   </div>
-                  {iosWaitlist && (
-                    <div className="os-only-ios">
-                      <a className="btn" href="#iphone">
-                        {copy.download.topIos}
-                      </a>
-                    </div>
-                  )}
+                  <div className="os-hide-android">
+                    <AppStoreBadge place="hero" />
+                  </div>
                 </div>
               </div>
               <Phone screen={f.screen} alt={f.alt} sizes="(min-width: 900px) 320px, 68vw" lcp className="pg-phone" />

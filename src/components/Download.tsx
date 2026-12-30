@@ -52,22 +52,36 @@ export function PlayBadge({ place, utm: fixedUtm }: { place: Place; utm?: Utm })
 }
 
 /**
+ * Oficiální odznak Applu (česká verze z toolbox.marketingtools.apple.com, beze změn).
+ * Pravidla Applu: odznak neměnit, jen škálovat.
+ */
+export function AppStoreBadge({ place, utm: fixedUtm }: { place: Place; utm?: Utm }) {
+  const visitor = useVisitor();
+  const href = storeUrl("ios", stores, fixedUtm ?? visitor.utm) ?? stores.ios;
+  return (
+    <a className="appstore-badge" href={href} onClick={() => report("ios", place)}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- malý statický odznak, optimalizace netřeba */}
+      <img src="/badges/app-store-cs.svg" width={120} height={40} alt={copy.download.appStore} />
+    </a>
+  );
+}
+
+/**
  * Waiting list pro iPhone: jedna věta a formulář. Dokud není Vandr v App Storu.
  * Musí být uvnitř JoinProvider. id formuláře musí být na stránce jedinečné.
  */
-export function IphoneWaitlist({ id, primary = false, ask = false }: { id: string; primary?: boolean; ask?: boolean }) {
-  const visitor = useVisitor();
-  if (!iosWaitlist) {
-    // Až bude NEXT_PUBLIC_APP_STORE_URL vyplněná, iPhone dostane místo formuláře odkaz do App Storu.
-    // Pak sem patří oficiální odznak Applu (Download on the App Store) a úprava textů.
-    const href = storeUrl("ios", stores, visitor.utm) ?? stores.ios;
-    return (
-      <a className="btn btn-block" href={href} onClick={() => report("ios", "hero")}>
-        <DownloadIcon size={22} />
-        {copy.download.appStore}
-      </a>
-    );
-  }
+export function IphoneWaitlist({
+  id,
+  place = "hero",
+  primary = false,
+  ask = false,
+}: {
+  id: string;
+  place?: Place;
+  primary?: boolean;
+  ask?: boolean;
+}) {
+  if (!iosWaitlist) return <AppStoreBadge place={place} />;
   return (
     <div className="iphone-wait">
       <p className="iphone-line">

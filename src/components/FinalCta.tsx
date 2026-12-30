@@ -43,7 +43,7 @@ export function FinalCta({ title = home.final.title, text = home.final.text }: {
             </div>
             {/* Na Androidu se neukazuje, na iPhonu a počítači ano. */}
             <div className="os-hide-android fc-iphone" id="iphone">
-              <IphoneWaitlist id="email-final" ask />
+              <IphoneWaitlist id="email-final" place="final" ask />
             </div>
           </div>
           <div className="fc-qr os-only-desktop">
