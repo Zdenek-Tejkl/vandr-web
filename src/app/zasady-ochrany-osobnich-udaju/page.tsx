@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           <Logo id="cat-doc" />
         </Link>
         <h1>Zásady ochrany osobních údajů</h1>
-        <p className="doc-meta">Platné od 25. 12. 2026</p>
+        <p className="doc-meta">Platné od 31. 12. 2026</p>
 
         <h2>Kdo tvoje údaje zpracovává</h2>
         <p>
@@ -87,12 +87,13 @@ export default function PrivacyPage() {
             Vercel (provoz webu a anonymní měření návštěvnosti bez cookies)
           </li>
           <li>Resend (odeslání e-mailu)</li>
+          <li>Google Firebase (doručení oznámení na telefon s Androidem)</li>
           <li>
             Microsoft Clarity (záznam průchodu webem, jen když s tím souhlasíš)
           </li>
         </ul>
         <p>
-          Vercel, Resend a Microsoft sídlí v USA, takže se údaje mohou dostat i
+          Vercel, Resend, Google a Microsoft sídlí v USA, takže se údaje mohou dostat i
           tam. Předání je chráněné rámcem EU-USA Data Privacy Framework,
           případně standardními smluvními doložkami (SCC) schválenými Evropskou
           komisí.
@@ -122,8 +123,8 @@ export default function PrivacyPage() {
         <h2>Aplikace Vandr</h2>
         <p>
           V aplikaci zpracováváme jen to, co do ní vložíš nebo k čemu jí dáš
-          přístup, a jen kvůli tomu, aby fungovala. S tvým souhlasem i to, jak ji
-          používáš.
+          přístup, a jen kvůli tomu, aby fungovala. Měříme i to, jak ji používáš,
+          a jde to vypnout.
         </p>
         <ul>
           <li>
@@ -148,7 +149,7 @@ export default function PrivacyPage() {
             k fotkám. Aplikace pak projde celou galerii, nebo jen alba, která
             necháš zaškrtnutá. U fotek čte datum, místo pořízení a název
             souboru, a to jen v telefonu. K nám se nahraje až to, co potvrdíš:
-            země, města, cesty a ke každé uložené cestě nejvýš 9 zmenšených
+            země, města, cesty a ke každé uložené cestě nejvýš 40 zmenšených
             fotek, které aplikace vybere, s datem a místem v přesnosti, kterou
             máš nastavenou. Další fotky se nahrají, jen když je přidáš.
           </li>
@@ -212,6 +213,20 @@ export default function PrivacyPage() {
             reportu je. Z čísel všech lidí počítáme společný průměr a tvoje
             vlastní čísla nikomu neukazujeme. Srdíčko u reportu uvidí ti, kdo
             report můžou otevřít. Všechno zmizí se smazáním účtu.
+          </li>
+          <li>
+            <b>Tvůj vkus</b>: aby ti aplikace nabízela země a místa, která tě
+            budou bavit, počítá si v telefonu tvůj vkus z cest, navštívených a
+            vysněných zemí, plánů, uložených a otevřených míst, gemů, odpovědí v
+            plánovači a výběru fotek. Obsah zpráv, doklady, výdaje ani přesnou
+            polohu k tomu nepoužívá. Zůstává v telefonu a v Soukromí ho uvidíš,
+            vypneš i smažeš.
+          </li>
+          <li>
+            <b>Oznámení na telefon</b>: když je povolíš, uložíme si adresu tvého
+            telefonu, na kterou chodí. Doručuje je Firebase od Googlu, takže přes
+            něj projde i text oznámení, třeba začátek zprávy. Vypneš je v
+            Nastavení a po odhlášení nebo smazání účtu adresu smažeme.
           </li>
           <li>
             <b>Hlášení chyb</b>: když aplikace spadne nebo se něco nepovede,
