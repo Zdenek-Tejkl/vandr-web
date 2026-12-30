@@ -263,8 +263,9 @@ export default function PrivacyPage() {
         <h2>Smazání účtu</h2>
         <p>
           Účet i se všemi daty smažeš přímo v aplikaci v Nastavení, hned a
-          nevratně. Zůstane nám jen záznam, kdy byl účet smazaný a kolik v něm
-          bylo věcí, bez jména a e-mailu. Bez aplikace o smazání požádáš podle
+          nevratně. Jméno a e-mail si necháme ještě 30 dní, pak se samy smažou.
+          Dál zůstane jen záznam, kdy byl účet smazaný a kolik v něm bylo věcí.
+          Bez aplikace o smazání požádáš podle
           návodu na stránce{" "}
           <Link href="/smazani-uctu">Smazání účtu</Link>.
         </p>
