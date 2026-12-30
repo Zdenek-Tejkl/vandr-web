@@ -100,7 +100,7 @@ export function SharedTripPage({ trip, ok }: { trip: SharedTrip | null; ok: bool
                   <PlayBadge place="trip" utm={utm} />
                 </div>
                 <div className="os-only-ios">
-                  <IphoneWaitlist id="email-trip" />
+                  <IphoneWaitlist id="email-trip" place="trip" />
                 </div>
               </section>
             </>

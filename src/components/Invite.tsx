@@ -61,7 +61,7 @@ export function Invite({ code, info }: { code: string | null; info: InviteInfo |
                 <PlayBadge place="invite" utm={utm} />
               </div>
               <div className="os-only-ios" id="iphone">
-                <IphoneWaitlist id="email-invite" primary />
+                <IphoneWaitlist id="email-invite" place="invite" primary />
               </div>
               {live && code ? <OpenInApp href={inviteAppLink(code)} /> : null}
             </div>

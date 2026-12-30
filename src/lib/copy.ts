@@ -20,14 +20,14 @@ export const copy = {
     topIos: "Nech e-mail",
     note: "Zdarma a bez reklam. Účet máš za minutu.",
     qrTitle: "Naskenuj telefonem",
-    qrText: "Na Androidu tě pošle rovnou na Google Play.",
+    qrText: "Pošle tě rovnou do obchodu pro tvůj telefon.",
     qrAlt: "QR kód ke stažení aplikace Vandr",
     iphoneAsk: "Máš iPhone?",
     iphoneLink: "Máš iPhone? Nech nám e-mail.",
     // Majitel 26. 11. 2026: waiting list jen pro iPhone, věta doslova ze zadání.
     iphone: "Na iPhone chystáme. Nech nám e-mail, ozveme se.",
     iphoneNote: "Napíšeme ti jednou, až bude Vandr v App Storu. Žádný spam.",
-    trademark: "Google Play a logo Google Play jsou ochranné známky společnosti Google LLC.",
+    trademark: "Google Play a logo Google Play jsou ochranné známky společnosti Google LLC. Apple a logo Apple jsou ochranné známky společnosti Apple Inc. App Store je servisní značka Apple Inc.",
   },
 
   invite: {
