@@ -7,6 +7,7 @@ Web www.vandr.world. Next.js, TypeScript, nasazení na Vercelu.
 ## Než začneš
 - Pracuj z větve `main`, z ní se web vydává. Výchozí větev repa je stará.
 - Máš přístup k repu appky? Přečti si v něm `docs/KONTEXT.md`.
+- Kód piš podle skillu Ponytail (`.claude/skills/ponytail/SKILL.md`): nejmenší změna, která úkol vyřeší celý.
 
 ## Spuštění a kontrola
 ```bash
