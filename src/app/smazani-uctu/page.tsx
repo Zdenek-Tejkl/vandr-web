@@ -63,6 +63,12 @@ export default function DeleteAccountPage() {
         <h2>Co zůstane</h2>
         <ul>
           <li>
+            Jméno a e-mail ještě 30 dní, pak se samy smažou.
+          </li>
+          <li>
+            Záznam, že a kdy byl účet smazaný a kolik v něm bylo věcí.
+          </li>
+          <li>
             Ve skupinách cest a výdajích ostatních zůstane bez tvého jména
             záznam o tom, kdo kolik platil, aby jim seděly účty.
           </li>
