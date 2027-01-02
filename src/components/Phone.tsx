@@ -1,5 +1,9 @@
 import Image, { type StaticImageData } from "next/image";
 import chaty from "../../public/screens/chaty.webp";
+import enNouze from "../../public/screens/en/nouze.webp";
+import enReport from "../../public/screens/en/report.webp";
+import enSouhrn from "../../public/screens/en/souhrn.webp";
+import enVydaje from "../../public/screens/en/vydaje.webp";
 import fotky from "../../public/screens/fotky.webp";
 import gem from "../../public/screens/gem.webp";
 import hlasovani from "../../public/screens/hlasovani.webp";
@@ -47,6 +51,10 @@ const screens: Record<string, StaticImageData> = {
   trezor,
   vydaje,
   zeme,
+  "en-nouze": enNouze,
+  "en-report": enReport,
+  "en-souhrn": enSouhrn,
+  "en-vydaje": enVydaje,
 };
 
 // Telefon s obrazovkou aplikace.

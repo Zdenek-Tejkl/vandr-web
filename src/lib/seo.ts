@@ -58,6 +58,16 @@ export function pageMetadata({ title, description, path, index = true, sharePath
   };
 }
 
+/** Anglická stránka: jiný jazyk náhledu a hreflang na českou dvojici. */
+export function enMetadata({ cs, ...page }: PageSeo & { path: string; cs: string }): Metadata {
+  const meta = pageMetadata(page);
+  return {
+    ...meta,
+    alternates: { canonical: page.path, languages: { en: page.path, cs } },
+    openGraph: { ...meta.openGraph, locale: "en_US" },
+  };
+}
+
 // Obrazovky aplikace pro strukturovaná data: stejné, v jakém pořadí jdou po úvodní stránce.
 const appScreens = [
   ...home.parts.slice(0, 2).flatMap((p) => p.chapters.map((c) => c.screen)),

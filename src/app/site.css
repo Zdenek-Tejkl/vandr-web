@@ -769,6 +769,18 @@
     width: clamp(210px, 18vw, 270px);
     rotate: -4deg;
   }
+
+  /* Anglický úvod nemá planetu, telefon stojí vpravo sám. */
+  .hero2-en .phone.hero2-phone {
+    top: 110px;
+    left: 64%;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero2-en {
+    padding-bottom: 48px;
+  }
 }
 
 /* -- Chaos -- */
