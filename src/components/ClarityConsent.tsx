@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const KEY = "vandr-clarity";
@@ -37,6 +38,7 @@ function unload() {
 // Malý pruh dole, žádné okno přes celou obrazovku.
 export function ClarityConsent() {
   const [ask, setAsk] = useState(false);
+  const en = /^\/en(\/|$)/.test(usePathname());
 
   useEffect(() => {
     if (!ID) return;
@@ -73,17 +75,24 @@ export function ClarityConsent() {
   };
 
   return (
-    <div className="consent" role="region" aria-label="Souhlas s Microsoft Clarity">
-      <p>
-        Smíme zapnout Microsoft Clarity? Nahrává, jak se web používá (kliknutí, posouvání), a ukládá k tomu cookies.
-        Pomůže nám web zlepšit. <Link href="/zasady-ochrany-osobnich-udaju#cookies">Víc v zásadách</Link>
-      </p>
+    <div className="consent" role="region" aria-label={en ? "Microsoft Clarity consent" : "Souhlas s Microsoft Clarity"}>
+      {en ? (
+        <p>
+          May we turn on Microsoft Clarity? It records how the site is used (clicks, scrolling) and stores cookies to do
+          it. It helps us improve the site. <Link href="/en/privacy#cookies">More in the privacy policy</Link>
+        </p>
+      ) : (
+        <p>
+          Smíme zapnout Microsoft Clarity? Nahrává, jak se web používá (kliknutí, posouvání), a ukládá k tomu cookies.
+          Pomůže nám web zlepšit. <Link href="/zasady-ochrany-osobnich-udaju#cookies">Víc v zásadách</Link>
+        </p>
+      )}
       <div>
         <button type="button" className="btn btn-sm" onClick={() => answer(true)}>
-          Povolit
+          {en ? "Allow" : "Povolit"}
         </button>
         <button type="button" className="btn btn-sm btn-ghost-dark" onClick={() => answer(false)}>
-          Odmítnout
+          {en ? "Decline" : "Odmítnout"}
         </button>
       </div>
     </div>
@@ -91,11 +100,11 @@ export function ClarityConsent() {
 }
 
 // Odkaz v patičce a v zásadách: souhlas se dá kdykoli změnit nebo odvolat.
-export function ConsentSettings({ className }: { className?: string }) {
+export function ConsentSettings({ className, label = "Nastavení cookies" }: { className?: string; label?: string }) {
   if (!ID) return null;
   return (
     <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN))}>
-      Nastavení cookies
+      {label}
     </button>
   );
 }

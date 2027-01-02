@@ -7,6 +7,7 @@ import { CONTENT_DATE, MAP_PATH } from "@/lib/seo-pages";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: site.url, lastModified: CONTENT_DATE, changeFrequency: "weekly", priority: 1 },
+    { url: `${site.url}/en`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}${MAP_PATH}`, lastModified: CONTENT_DATE, changeFrequency: "monthly", priority: 0.8 },
     ...features.map((f) => ({
       url: `${site.url}/${f.slug}`,
@@ -22,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     { url: `${site.url}/zasady-ochrany-osobnich-udaju`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${site.url}/en/privacy`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${site.url}/smazani-uctu`, changeFrequency: "yearly", priority: 0.1 },
   ];
 }

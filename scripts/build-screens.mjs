@@ -4,6 +4,7 @@
 // 2. Tady: APP_URL=http://localhost:4173 npm run build:screens
 //
 // Výstup: public/screens/*.webp (stránka) a src/assets/screens/*.jpg (náhled odkazu).
+// Anglicky: APP_LANG=en ONLY=souhrn,vydaje,nouze,report, výstup public/screens/en.
 // Po změně grafiky aplikace stačí skript pustit znovu.
 // Prohlížeč: CHROME_PATH, jinak Chromium z Playwrightu.
 import { existsSync } from "node:fs";
@@ -18,6 +19,37 @@ const APP_URL = (process.env.APP_URL || "http://localhost:4173").replace(
 const executablePath =
   process.env.CHROME_PATH ||
   ["/opt/pw-browsers/chromium"].find((p) => existsSync(p));
+
+const EN = process.env.APP_LANG === "en";
+const LOCALE = EN ? "en-US" : "cs-CZ";
+const OUT = EN ? "public/screens/en" : "public/screens";
+const LOGIN = EN
+  ? { password: "Sign in with password", signIn: "Sign in", skip: "Skip" }
+  : { password: "Přihlásit se heslem", signIn: "Přihlásit se", skip: "Přeskočit" };
+
+// Ukázková data (názvy cest, dokladů a míst) jsou v appce jen česky, na anglickém snímku je přeložíme.
+const DEMO_EN = {
+  "Gruzie na jaře": "Georgia in spring",
+  "Kavkaz nočními vlaky": "The Caucasus by night train",
+  "Z Tbilisi do Kazbegi a pak nočním vlakem do Jerevanu. Spal jsem víc ve vlaku než v posteli.":
+    "From Tbilisi to Kazbegi, then a night train to Yerevan. I slept more on the train than in a bed.",
+  "Letenka Praha Tbilisi": "Flight Prague to Tbilisi",
+  "Letenka tam a zpět": "Return flight",
+  Pas: "Passport",
+  "Cestovní pojištění": "Travel insurance",
+  Pojištění: "Insurance",
+  "Kaňon Martvili": "Martvili Canyon",
+  "Chačapuri v Kutaisi": "Khachapuri in Kutaisi",
+  Mccheta: "Mtskheta",
+  "Tbilisi, staré město": "Tbilisi, old town",
+};
+const translateDemo = (map) => {
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const to = map[walk.currentNode.data.trim()];
+    if (to) walk.currentNode.data = to;
+  }
+};
 
 // Posune obrazovku tak, aby byl text kousek pod horním okrajem.
 const scrollTo = (text, offset = 130) => async (page) => {
@@ -83,7 +115,7 @@ const browser = await chromium.launch(executablePath ? { executablePath } : {});
 const ctx = await browser.newContext({
   viewport: { width: 390, height: 844 },
   deviceScaleFactor: 2,
-  locale: "cs-CZ",
+  locale: LOCALE,
   // S povolenou polohou je skupina cesty bez nabídky záznamu trasy.
   geolocation: { latitude: 39.8756, longitude: 20.0053 },
   permissions: ["geolocation"],
@@ -97,17 +129,17 @@ const page = await ctx.newPage();
 
 // Demo režim: přihlášení heslem, jakýmkoli e-mailem.
 await page.goto(APP_URL + "/");
-await page.getByText("Začít", { exact: true }).first().click();
-await page.getByText("Přihlásit se heslem").first().click();
+await page.getByText(LOGIN.signIn, { exact: true }).first().click();
+await page.getByText(LOGIN.password).first().click();
 await page.waitForTimeout(700);
 await page.locator("input").nth(0).fill("eliska@example.com");
 await page.locator("input").nth(1).fill("heslo12345");
-await page.getByText("Přihlásit se", { exact: true }).last().click();
+await page.getByText(LOGIN.signIn, { exact: true }).last().click();
 await page.waitForTimeout(3500);
 // Průvodce po aplikaci by překryl první obrazovky.
-await page.getByText("Přeskočit").first().click({ timeout: 4000 }).catch(() => {});
+await page.getByText(LOGIN.skip).first().click({ timeout: 4000 }).catch(() => {});
 
-await mkdir("public/screens", { recursive: true });
+await mkdir(OUT, { recursive: true });
 await mkdir("src/assets/screens", { recursive: true });
 for (const s of SCREENS.filter((x) => !only || only.includes(x.name))) {
   await page.goto(APP_URL + s.path);
@@ -116,11 +148,13 @@ for (const s of SCREENS.filter((x) => !only || only.includes(x.name))) {
     await s.action(page);
     await page.waitForTimeout(2000);
   }
+  if (EN) await page.evaluate(translateDemo, DEMO_EN);
   const png = await page.screenshot();
   await sharp(png)
     .webp({ quality: 82 })
-    .toFile(`public/screens/${s.name}.webp`);
-  await sharp(png)
+    .toFile(`${OUT}/${s.name}.webp`);
+  // Náhled odkazu je jen český.
+  if (!EN) await sharp(png)
     .resize(390)
     .jpeg({ quality: 80 })
     .toFile(`src/assets/screens/${s.name}.jpg`);

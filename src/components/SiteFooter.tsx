@@ -62,6 +62,11 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
+                <Link href="/en" hrefLang="en" lang="en" prefetch={false}>
+                  English
+                </Link>
+              </li>
+              <li>
                 <ConsentSettings className="foot-btn" />
               </li>
             </ul>

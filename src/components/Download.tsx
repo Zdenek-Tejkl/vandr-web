@@ -40,13 +40,14 @@ function report(store: string, place: Place) {
  * Vede na výpis aplikace se zdrojem návštěvy v parametru referrer (Play Install Referrer).
  * Pravidla Googlu: odznak neměnit, jen škálovat, a vždy vést na Google Play.
  */
-export function PlayBadge({ place, utm: fixedUtm }: { place: Place; utm?: Utm }) {
+export function PlayBadge({ place, utm: fixedUtm, lang = "cs" }: { place: Place; utm?: Utm; lang?: "cs" | "en" }) {
+  const label = lang === "en" ? "Get it on Google Play" : copy.download.android;
   const visitor = useVisitor();
   const href = storeUrl("android", stores, fixedUtm ?? visitor.utm) ?? stores.android;
   return (
-    <a className="play-badge" href={href} onClick={() => report("android", place)} aria-label={copy.download.android}>
+    <a className="play-badge" href={href} onClick={() => report("android", place)} aria-label={label}>
       {/* eslint-disable-next-line @next/next/no-img-element -- malý statický odznak, optimalizace netřeba */}
-      <img src="/badges/google-play-cs.png" width={646} height={250} alt={copy.download.android} />
+      <img src={`/badges/google-play-${lang}.png`} width={646} height={250} alt={label} />
     </a>
   );
 }
